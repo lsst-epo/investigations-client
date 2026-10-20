@@ -289,6 +289,11 @@
     "supernova_three_vector": "Visualizar Distancias y Distribución de Supernovas",
     "solar_system_histogram": {
       "count_of_total": "{{value}} de {{total}}"
+    },
+    "hubble_plot": {
+      "x_axis": "Distancia (Mpc)",
+      "y_axis": "Velocidad (km/s)",
+      "slope": "pendiente = {{slope}}"
     }
   },
   "image": {

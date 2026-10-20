@@ -27,6 +27,9 @@ export default {
   },
   webpack(config) {
     config.externals.push({ "skia-canvas": "skia-canvas" });
+    // Resolve dependencies of `yarn link`ed packages from this project's
+    // node_modules so React and styled-components aren't duplicated.
+    config.resolve.symlinks = false;
 
     return config;
   },

@@ -307,6 +307,11 @@
     },
     "solar_system_histogram": {
       "count_of_total": "{{value}} of {{total}}"
+    },
+    "hubble_plot": {
+      "x_axis": "Distance (Mpc)",
+      "y_axis": "Velocity (km/s)",
+      "slope": "slope = {{slope}}"
     }
   },
   "image": {
