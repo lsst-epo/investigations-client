@@ -3339,10 +3339,10 @@
     styled-components "^6.1.16"
     utopia-core "^1.6.0"
 
-"@rubin-epo/epo-widget-lib@^2.3.1":
-  version "2.3.1"
-  resolved "https://registry.yarnpkg.com/@rubin-epo/epo-widget-lib/-/epo-widget-lib-2.3.1.tgz#0117b36ef3616b2b2496588a9addad74624c6e25"
-  integrity sha512-uHZz7wPGU2l/aXvz3pMRB3zztMJRQPsdXHBeeDjG5ezdxplcuPSO3a8hmmZhKqtTi4bhDNMrZwkocitHDvpUcA==
+"@rubin-epo/epo-widget-lib@2.3.2":
+  version "2.3.2"
+  resolved "https://registry.yarnpkg.com/@rubin-epo/epo-widget-lib/-/epo-widget-lib-2.3.2.tgz#ef0117303a0da76e69ef9ae71917693b7ab79a02"
+  integrity sha512-EpJuId1NXMrrpLl4kzPVKSzC1AQaF584a9QJUlHMxiCOlSEk+/OmIsuuj/JRAR4hFHmPrDrTTBKvsetBmo3XhA==
   dependencies:
     "@react-three/drei" "^10.7.6"
     "@react-three/fiber" "9"
