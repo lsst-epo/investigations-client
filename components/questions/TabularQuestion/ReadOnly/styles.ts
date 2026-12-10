@@ -15,3 +15,13 @@ export const ReadOnly = styled.div`
     --readonly-border-color: transparent;
   }
 `;
+
+export const Part = styled.span`
+  & + & {
+    margin-inline-start: .5ch;
+  }
+
+  &[data-answer="true"] {
+    color: var(--turquoise70);
+  } 
+`;
