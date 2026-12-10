@@ -6,20 +6,24 @@ import { QuestionTableInputProps } from "@/components/questions/TabularQuestion/
 import TextQuestionCell from "@/components/questions/TabularQuestion/Text";
 import SelectQuestionCell from "@/components/questions/TabularQuestion/Select";
 import type {
+  Multipart,
   NumberQuestion,
   Tabular,
   Text,
   Textarea,
 } from "@/types/questions";
-import ReadOnlyCell from "@/components/questions/TabularQuestion/ReadOnly";
+import ReadOnlyCell, {
+  ReadOnlyPart,
+} from "@/components/questions/TabularQuestion/ReadOnly";
 
 export interface Cell {
   __typename?: string | null;
   id: string | null;
   equation: string | null;
   text: string | null;
-  answerType?: Text | Textarea | NumberQuestion | Tabular;
+  answerType?: Text | Textarea | NumberQuestion | Tabular | Multipart;
   options?: Array<Option>;
+  parts?: Array<ReadOnlyPart>;
 }
 
 export interface HeaderCell {
@@ -55,14 +59,14 @@ const buildQuestionCell = (
   questionId: string,
   readOnly = false
 ): TableCell => {
-  const { id, answerType, options } = cell;
+  const { id, answerType, options, parts } = cell;
 
   if (!id) return {};
 
   if (readOnly) {
     return {
       id,
-      children: <ReadOnlyCell {...{ id, questionId, options }} />,
+      children: <ReadOnlyCell {...{ id, questionId, options, answerType, parts }} />,
     };
   } else {
     const Question = answerType && QuestionsMap[answerType];
@@ -77,7 +81,7 @@ const buildQuestionCell = (
 };
 
 const buildPreviousQuestion = ({ question }) => {
-  const [{ id, answerType, rows }] = question;
+  const [{ id, answerType, rows, parts }] = question;
 
   if (answerType === "tabular") {
     return buildRows(rows.slice(-1), id, {
@@ -86,7 +90,7 @@ const buildPreviousQuestion = ({ question }) => {
     }).flat();
   }
 
-  return [buildQuestionCell({ id, answerType }, id, true)];
+  return [buildQuestionCell({ id, answerType, parts }, id, true)];
 };
 
 export const buildRows = (

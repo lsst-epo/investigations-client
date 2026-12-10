@@ -38,6 +38,7 @@ const Fragment = graphql(`
           }
           ... on tableRow_previousQuestion_BlockType {
             question {
+              __typename
               ... on questions_default_Entry {
                 id
                 answerType
@@ -63,6 +64,31 @@ const Fragment = graphql(`
                         id
                         equation
                         text
+                      }
+                    }
+                  }
+                }
+                parts: multiPartBlocks {
+                  ... on NeoBlockInterface {
+                    id
+                    type: typeHandle
+                  }
+                  ... on multiPartBlocks_readonlyText_BlockType {
+                    text: questionText
+                  }
+                  ... on multiPartBlocks_select_BlockType {
+                    options: answerOptions {
+                      ... on answerOptions_option_BlockType {
+                        label: optionLabel
+                        value: optionValue
+                      }
+                    }
+                  }
+                  ... on multiPartBlocks_multiselect_BlockType {
+                    options: answerOptions {
+                      ... on answerOptions_option_BlockType {
+                        label: optionLabel
+                        value: optionValue
                       }
                     }
                   }
