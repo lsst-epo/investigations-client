@@ -33,6 +33,12 @@ const Fragment = graphql(`
 
 type PlotPointsJson = { objects?: Scatterplot["points"] };
 
+const toNumber = (value: unknown) => {
+  const number = typeof value === "number" ? value : parseFloat(String(value));
+
+  return Number.isFinite(number) ? number : undefined;
+};
+
 const getPoints = async (
   url?: string | null,
 ): Promise<Scatterplot["points"]> => {
@@ -68,7 +74,7 @@ export default function ScatterplotToolBlock(props: {
           xAxisLabel: dataset?.xAxisLabel ?? undefined,
           yAxisLabel: dataset?.yAxisLabel ?? undefined,
           xMin: dataset?.xAxisMin ?? undefined,
-          yMax: dataset?.yAxisMax ?? undefined,
+          yMax: toNumber(dataset?.yAxisMax),
         })),
       ),
       getPoints(plotPoints[0]?.url).then((points) => ({
@@ -78,7 +84,7 @@ export default function ScatterplotToolBlock(props: {
         xAxisLabel: xAxisLabel ?? undefined,
         yAxisLabel: yAxisLabel ?? undefined,
         xMin: xAxisMin ?? undefined,
-        yMax: yAxisMax ?? undefined,
+        yMax: toNumber(yAxisMax),
       })),
     ]),
   );
