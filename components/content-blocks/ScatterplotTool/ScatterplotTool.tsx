@@ -3,6 +3,7 @@ import { graphql, useFragment, FragmentType } from "@/gql/public-schema";
 import tags from "@/lib/tags";
 import ScatterPlot, { type Scatterplot } from "./ScatterPlot";
 import * as Styled from "./styles";
+import { PointShape } from "@rubin-epo/epo-widget-lib/charts/types";
 
 const Fragment = graphql(`
   fragment ScatterplotToolBlock on contentBlocks_scatterplotTool_BlockType {
@@ -12,6 +13,7 @@ const Fragment = graphql(`
     xAxisMin
     yAxisLabel
     yAxisMax
+    markerShape
     plotPoints {
       url
     }
@@ -62,7 +64,10 @@ export default function ScatterplotToolBlock(props: {
     yAxisMax,
     plotPoints,
     scatterPlotDatasets,
+    markerShape
   } = useFragment(Fragment, props.data);
+
+  const shape = (markerShape === "triangle" ? "triangle" : "circle") as PointShape;
 
   const [datasets, singleScatterplot] = use(
     Promise.all([
@@ -75,6 +80,7 @@ export default function ScatterplotToolBlock(props: {
           yAxisLabel: dataset?.yAxisLabel ?? undefined,
           xMin: dataset?.xAxisMin ?? undefined,
           yMax: toNumber(dataset?.yAxisMax),
+          shape
         })),
       ),
       getPoints(plotPoints[0]?.url).then((points) => ({
@@ -85,6 +91,7 @@ export default function ScatterplotToolBlock(props: {
         yAxisLabel: yAxisLabel ?? undefined,
         xMin: xAxisMin ?? undefined,
         yMax: toNumber(yAxisMax),
+        shape
       })),
     ]),
   );
