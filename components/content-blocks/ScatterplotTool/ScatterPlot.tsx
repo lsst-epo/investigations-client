@@ -2,6 +2,7 @@
 import { useState } from "react";
 import InteractiveScatterPlot from "@rubin-epo/epo-widget-lib/InteractiveScatterPlot";
 import NavigationRail from "@rubin-epo/epo-widget-lib/NavigationRail";
+import * as Styled from "./styles";
 
 export interface Scatterplot {
   id: string;
@@ -12,8 +13,11 @@ export interface Scatterplot {
   xMin?: number;
   yMax?: number;
   shape?: "circle" | "triangle";
-  width?: number;
-  height?: number;
+  width: number;
+  height: number;
+  color?: string;
+  trendLineDirection?: string;
+  trendLineLabel?: string;
 }
 
 const margins = { left: 60, bottom: 20, top: 0, right: 0 };
@@ -61,8 +65,11 @@ function Plot({
   xMin,
   yMax,
   shape,
-  width = 800,
-  height = 800,
+  width,
+  height,
+  color,
+  trendLineDirection,
+  trendLineLabel,
 }: Scatterplot) {
   const scatterplot = {
     width,
@@ -84,7 +91,20 @@ function Plot({
     shape
   };
 
-  return <InteractiveScatterPlot scatterplot={scatterplot} />;
+  const trendline = trendLineLabel
+    ? {
+        variant: "axis" as const,
+        label: trendLineLabel,
+        padding: 100,
+        pointUp: trendLineDirection === "up",
+      }
+    : undefined;
+
+  return (
+    <Styled.PlotColor $color={color}>
+      <InteractiveScatterPlot scatterplot={scatterplot} trendline={trendline} />
+    </Styled.PlotColor>
+  );
 }
 
 export default function ScatterPlot({
@@ -102,7 +122,11 @@ export default function ScatterPlot({
 
   return (
     <NavigationRail
-      items={scatterplots.map(({ id, label }) => ({ id, label }))}
+      items={scatterplots.map(({ id, label, color }) => ({
+        id,
+        label,
+        color: color && `var(--color-rubin-${color}-300)`,
+      }))}
       onSelect={setActiveId}
     >
       <Plot key={active.id} {...active} />
