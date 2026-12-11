@@ -11,27 +11,44 @@ export interface Scatterplot {
   yAxisLabel?: string;
   xMin?: number;
   yMax?: number;
+  shape?: "circle" | "triangle";
+  width?: number;
+  height?: number;
 }
 
-const width = 600;
-const height = 600;
-const ticks = 5;
 const margins = { left: 60, bottom: 20, top: 0, right: 0 };
 
-const toAxis = (
+const TARGET_TICKS = 10;
+const NICE_MULTIPLIERS = [1, 2, 5, 10];
+
+const getNiceStep = (span: number) => {
+  const roughStep = span / TARGET_TICKS;
+  const magnitude = 10 ** Math.floor(Math.log10(roughStep));
+  const multiplier =
+    NICE_MULTIPLIERS.find((n) => n * magnitude >= roughStep) ?? 10;
+
+  return multiplier * magnitude;
+};
+
+const toAxis = ({ label, values, min, max } : {
   label: string,
   values: Array<number>,
   min?: number,
   max?: number,
-) => {
-  const axisMin = min ?? Math.min(0, ...values);
-  const axisMax = max ?? Math.max(...values);
+}) => {
+  const dataMin = min ?? Math.min(0, ...values);
+  const dataMax = max ?? Math.max(...values);
+
+  const step = getNiceStep(dataMax - dataMin || 1);
+  // Extend unset bounds outward so the axis begins and ends on a tick
+  const axisMin = min ?? Math.floor(dataMin / step) * step;
+  const axisMax = max ?? Math.ceil(dataMax / step) * step;
 
   return {
     label,
     min: axisMin,
     max: axisMax,
-    step: (axisMax - axisMin) / ticks,
+    step,
     guidelines: true,
   };
 };
@@ -43,6 +60,9 @@ function Plot({
   yAxisLabel = "",
   xMin,
   yMax,
+  shape,
+  width = 800,
+  height = 800,
 }: Scatterplot) {
   const scatterplot = {
     width,
@@ -50,18 +70,18 @@ function Plot({
     margins,
     title: label,
     data: { label, points },
-    xAxis: toAxis(
-      xAxisLabel,
-      points.map(({ x }) => x),
-      xMin,
-    ),
-    yAxis: toAxis(
-      yAxisLabel,
-      points.map(({ y }) => y),
-      undefined,
-      yMax,
-    ),
-    tooltip: ({ x, y }) => `${xAxisLabel}: ${x}, ${yAxisLabel}: ${y}`,
+    xAxis: toAxis({
+      label: xAxisLabel,
+      values: points.map(({ x }) => x),
+      min: xMin,
+    }),
+    yAxis: toAxis({
+      label: yAxisLabel,
+      values: points.map(({ y }) => y),
+      max: yMax,
+    }),
+    tooltip: ({ x, y }: { x: unknown, y: unknown }) => `${xAxisLabel}: ${x}, ${yAxisLabel}: ${y}`,
+    shape
   };
 
   return <InteractiveScatterPlot scatterplot={scatterplot} />;
