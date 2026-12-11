@@ -14,6 +14,9 @@ const Fragment = graphql(`
     yAxisLabel
     yAxisMax
     markerShape
+    color
+    trendLineLabel
+    trendLineDirection
     plotPoints {
       url
     }
@@ -25,6 +28,10 @@ const Fragment = graphql(`
         xAxisMin
         yAxisLabel
         yAxisMax
+        markerShape
+        color: colorScheme
+        trendLineLabel
+        trendLineDirection
         plotPoints {
           url
         }
@@ -64,10 +71,18 @@ export default function ScatterplotToolBlock(props: {
     yAxisMax,
     plotPoints,
     scatterPlotDatasets,
-    markerShape
+    markerShape,
+    // red, orange, yellow, blue, green, or purple
+    color,
+    trendLineDirection,
+    trendLineLabel
   } = useFragment(Fragment, props.data);
 
-  const shape = (markerShape === "triangle" ? "triangle" : "circle") as PointShape;
+  const toShape = (value?: string | null) =>
+    (value === "triangle" ? "triangle" : "circle") as PointShape;
+
+  const width = 800;
+  const height = 800;
 
   const [datasets, singleScatterplot] = use(
     Promise.all([
@@ -80,7 +95,13 @@ export default function ScatterplotToolBlock(props: {
           yAxisLabel: dataset?.yAxisLabel ?? undefined,
           xMin: dataset?.xAxisMin ?? undefined,
           yMax: toNumber(dataset?.yAxisMax),
-          shape
+          width,
+          height,
+          shape: toShape(dataset?.markerShape || markerShape),
+          color: dataset?.color || color || undefined,
+          trendLineDirection:
+            dataset?.trendLineDirection || trendLineDirection || undefined,
+          trendLineLabel: dataset?.trendLineLabel || trendLineLabel || undefined,
         })),
       ),
       getPoints(plotPoints[0]?.url).then((points) => ({
@@ -91,7 +112,12 @@ export default function ScatterplotToolBlock(props: {
         yAxisLabel: yAxisLabel ?? undefined,
         xMin: xAxisMin ?? undefined,
         yMax: toNumber(yAxisMax),
-        shape
+        width,
+        height,
+        shape: toShape(markerShape),
+        color: color ?? undefined,
+        trendLineDirection: trendLineDirection ?? undefined,
+        trendLineLabel: trendLineLabel ?? undefined,
       })),
     ]),
   );
@@ -104,7 +130,7 @@ export default function ScatterplotToolBlock(props: {
   if (!scatterplots.length) return null;
 
   return (
-    <Styled.Wrapper>
+    <Styled.Wrapper $color={color} $width={width} $height={height}>
       <ScatterPlot scatterplots={scatterplots} />
     </Styled.Wrapper>
   );
