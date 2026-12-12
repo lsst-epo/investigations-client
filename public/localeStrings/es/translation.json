@@ -286,7 +286,12 @@
       "title": "Gráfico de Curva de Luz",
       "title_interactive": "Gráfico Interactivo de Curva de Luz"
     },
-    "supernova_three_vector": "Visualizar Distancias y Distribución de Supernovas"
+    "supernova_three_vector": "Visualizar Distancias y Distribución de Supernovas",
+    "hubble_plot": {
+      "x_axis": "Distancia (Mpc)",
+      "y_axis": "Velocidad (km/s)",
+      "slope": "pendiente = {{slope}}"
+    }
   },
   "image": {
     "credit": "Créditos: {{credit}}"

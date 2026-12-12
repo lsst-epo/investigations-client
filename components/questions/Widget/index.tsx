@@ -10,6 +10,7 @@ import SourceSelectorQuestion from "./SourceSelector";
 import LightCurveToolQuestion from "./LightCurveTool";
 import IsochronePlotQuestion from "./IsochronePlot";
 import OrbitalSimQuestion from "./OrbitalSim";
+import HubbleBlockQuestion from "./HubblePlot";
 import * as Styled from "./styles";
 import ErrorBoundary from "@/components/atomic/ErrorBoundary";
 
@@ -25,6 +26,7 @@ const Fragment = graphql(`
       ...LightCurveQuestion
       ...IsochronePlotQuestion
       ...OrbitalSimQuestion
+      ...HubblePlotQuestion
     }
   }
 `);
@@ -45,7 +47,8 @@ const WIDGET_MAP: Record<string, ComponentType<WidgetQuestion>> = {
   questionWidgetsBlock_sourceSelectorBlock_BlockType: SourceSelectorQuestion,
   questionWidgetsBlock_lightCurveBlock_BlockType: LightCurveToolQuestion,
   questionWidgetsBlock_isochronePlot_BlockType: IsochronePlotQuestion,
-  questionWidgetsBlock_orbitalSimBlock_BlockType: OrbitalSimQuestion
+  questionWidgetsBlock_orbitalSimBlock_BlockType: OrbitalSimQuestion,
+  questionWidgetsBlock_hubblePlotBlock_BlockType: HubbleBlockQuestion
 };
 
 const WidgetQuestion: FunctionComponent<WidgetProps> = ({ data }) => {

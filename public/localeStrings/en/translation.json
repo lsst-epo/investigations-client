@@ -304,6 +304,11 @@
       "title": "Light Curve Plot",
       "title_interactive": "Interactive Light Curve Plot",
       "magnitude": "Apparent magnitude: {{value}}"
+    },
+    "hubble_plot": {
+      "x_axis": "Distance (Mpc)",
+      "y_axis": "Velocity (km/s)",
+      "slope": "slope = {{slope}}"
     }
   },
   "image": {
