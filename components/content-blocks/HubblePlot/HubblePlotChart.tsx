@@ -1,6 +1,6 @@
 "use client";
 import useSWR from "swr";
-import { tickStep } from "d3-array";
+import { nice, tickStep } from "d3-array";
 import InteractiveScatterPlot from "@rubin-epo/epo-widget-lib/InteractiveScatterPlot";
 import fetcher from "@/lib/api/fetcher";
 import * as Styled from "./styles";
@@ -20,11 +20,13 @@ interface HubblePlotChartProps {
   isZoomable?: boolean;
   xAxisMax?: number | null;
   yAxisMax?: number | null;
+  width?: number | null;
+  height?: number | null;
 }
 
-const size = 600;
+const SIZE = 600;
 const ticks = 5;
-const margins = { left: 90, bottom: 20, top: 0, right: 0 };
+const margins = { left: 80, bottom: 40, top: 20, right: 0 };
 const backgroundColor = "var(--neutral40, #b8b8b8)";
 
 const toAxis = (
@@ -32,7 +34,7 @@ const toAxis = (
   values: Array<number>,
   axisMax?: number | null
 ) => {
-  const max = Math.max(axisMax ?? 0, ...values);
+  const [, max] = nice(0, Math.max(axisMax ?? 0, ...values), ticks);
 
   return {
     label,
@@ -54,6 +56,8 @@ export default function HubblePlotChart({
   slope,
   slopeLabel,
   isZoomable,
+  width,
+  height
 }: HubblePlotChartProps) {
   const { data } = useSWR<BackgroundPointsJson>(
     backgroundDataUrl
@@ -77,8 +81,8 @@ export default function HubblePlotChart({
     <Styled.ChartContainer>
       <InteractiveScatterPlot
         scatterplot={{
-          width: size,
-          height: size,
+          width: width || SIZE,
+          height: height || SIZE,
           margins,
           title,
           data: { label: title, points },
