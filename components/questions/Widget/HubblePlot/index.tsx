@@ -7,6 +7,7 @@ import WidgetContainerWithModal from "@/components/layout/WidgetContainerWithMod
 import HubblePlotter from "@/components/dynamic/HubblePlotter";
 import { WidgetQuestion } from "..";
 import * as Styled from "./styles";
+import HubblePlotChart from "@/components/dynamic/HubblePlotChart";
 
 const Fragment = graphql(`
   fragment HubblePlotQuestion on questionWidgetsBlock_hubblePlotBlock_BlockType {
@@ -60,7 +61,7 @@ const HubblePlotQuestion: FunctionComponent<
 
   if (isNull(hubblePlotTool) || isNull(hubblePlotTool[0]) || hubblePlotTool[0].__typename !== "widgets_hubblePlot_Entry") return null;
 
-  const { id, title, isEditable, xAxisMax, yAxisMax, hubblePlotDatasets } =
+  const { id, title, isEditable, xAxisMax, yAxisMax, hubblePlotDatasets, showSlopeLine, json, enableZoom } =
     hubblePlotTool[0];
 
   const galaxies = hubblePlotDatasets.flatMap((galaxy, i) => {
@@ -69,6 +70,8 @@ const HubblePlotQuestion: FunctionComponent<
 
     return { id: galaxy.galaxyName ?? `${i}`, x: galaxy.distance, y: galaxy.velocity };
   });
+
+  const slope = value?.slope as number | undefined;
 
   const answer: Array<Record<string, unknown>> = (id && value?.[id]) || [];
   const rows = answer.map(({ id, name, distance, velocity }) => [
@@ -98,6 +101,31 @@ const HubblePlotQuestion: FunctionComponent<
           value={id ? value?.[id] : undefined}
           onChange={(updated) => id && onChangeCallback?.({ [id]: updated })}
           {...{ galaxies, xAxisMax, yAxisMax }}
+        />
+      </Styled.ChartContainer>
+    </WidgetContainerWithModal>
+  ) : showSlopeLine ? (
+    <WidgetContainerWithModal
+      title={title || ""}
+      {...{ instructions }}
+    >
+      <Styled.ChartContainer>
+        <HubblePlotChart
+          title={title || undefined}
+          galaxies={galaxies}
+          backgroundDataUrl={json[0]?.url ?? undefined}
+          xAxisLabel={t("widgets.hubble_plot.x_axis")}
+          yAxisLabel={t("widgets.hubble_plot.y_axis")}
+          xAxisMax={xAxisMax}
+          yAxisMax={yAxisMax}
+          slope={slope}
+          slopeLabel={
+            slope !== undefined
+              ? t("widgets.hubble_plot.slope", { slope: slope.toFixed(1) })
+              : undefined
+          }
+          onSlopeChange={(slope) => onChangeCallback?.({ slope })}
+          isZoomable={!!enableZoom}
         />
       </Styled.ChartContainer>
     </WidgetContainerWithModal>

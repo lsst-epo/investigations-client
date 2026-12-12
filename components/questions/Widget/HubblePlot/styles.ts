@@ -12,7 +12,7 @@ export const Wrapper = styled.div`
 
 /** The chart's `@container` queries size its text against this */
 export const ChartContainer = styled.div`
-  --tooltip-padding: 12px;
+  --tooltip-padding: 0.75rem;
   --tooltip-max-width: 15.625rem;
   --tooltip-line-height: normal;
   --tooltip-font-size: 0.9rem;
@@ -20,6 +20,10 @@ export const ChartContainer = styled.div`
   flex: 1 1 66%;
   inline-size: 100%;
   block-size: 100%;
+
+  text {
+    font-size: 1.125rem;
+  }
 `;
 
 export const Table = styled(BaseTable)`
