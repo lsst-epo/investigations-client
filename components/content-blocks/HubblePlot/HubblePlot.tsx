@@ -63,6 +63,8 @@ const getSlope = (points: Array<{ x: number; y: number }>) => {
 export default function HubblePlot({ data, locale }: Props) {
   const { t } = use(serverTranslation(locale, "translation"));
   const { hubblePlotTool } = useFragment(Fragment, data);
+
+  if (!hubblePlotTool?.[0]) return null;
   const [widget] = hubblePlotTool;
 
   if (widget?.__typename !== "widgets_hubblePlot_Entry") return null;

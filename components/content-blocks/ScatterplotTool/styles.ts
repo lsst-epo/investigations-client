@@ -18,6 +18,10 @@ export const Wrapper = styled.div<{ $color?: string | null; $width?: number; $he
   `}
 
   margin-inline: auto;
+
+  text {
+    font-size: 1rem;
+  }
 `;
 
 export const PlotColor = styled.div<{ $color?: string }>`

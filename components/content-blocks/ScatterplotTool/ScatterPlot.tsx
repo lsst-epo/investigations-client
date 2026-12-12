@@ -20,7 +20,7 @@ export interface Scatterplot {
   trendLineLabel?: string;
 }
 
-const margins = { left: 60, bottom: 20, top: 0, right: 0 };
+const margins = { left: 80, bottom: 40, top: 20, right: 0 };
 
 const TARGET_TICKS = 10;
 const NICE_MULTIPLIERS = [1, 2, 5, 10];
