@@ -28995,6 +28995,8 @@ export type Widgets_HubblePlot_Entry = ElementInterface & EntryInterface & {
   uri?: Maybe<Scalars['String']['output']>;
   /** The element’s full URL */
   url?: Maybe<Scalars['String']['output']>;
+  xAxisMax?: Maybe<Scalars['Number']['output']>;
+  yAxisMax?: Maybe<Scalars['Number']['output']>;
 };
 
 

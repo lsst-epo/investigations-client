@@ -3,7 +3,7 @@ import { graphql, useFragment, FragmentType } from "@/gql/public-schema";
 import { BaseContentBlockProps } from "@/components/shapes";
 import { serverTranslation } from "@/lib/i18n/server";
 import HubblePlotChart from "./HubblePlotChart";
-import HubblePlotter from "./HubblePlotter";
+import HubblePlotter from "@/dynamic/HubblePlotter/HubblePlotter";
 import RelationalPositionSim from "@rubin-epo/epo-widget-lib/RelationalPositionSim";
 import * as Styled from "./styles";
 
@@ -18,6 +18,8 @@ const Fragment = graphql(`
         showSlopeLine
         enableZoom
         isEditable
+        xAxisMax
+        yAxisMax
         hubblePlotDatasets {
           ... on hubblePlotDatasets_dataset_BlockType {
             galaxyName
@@ -111,11 +113,15 @@ export default function HubblePlot({ data, locale }: Props) {
     relationalPositions[0];
 
   const plot = widget.isEditable ? (
-    <HubblePlotter
-      id={widget.id ?? "hubblePlot"}
-      title={widget.title || undefined}
-      galaxies={galaxies}
-    />
+    <Styled.ChartContainer>
+      <HubblePlotter
+        id={widget.id ?? "hubblePlot"}
+        title={widget.title || undefined}
+        galaxies={galaxies}
+        xAxisMax={widget.xAxisMax}
+        yAxisMax={widget.yAxisMax}
+      />
+    </Styled.ChartContainer>
   ) : (
     <HubblePlotChart
       title={widget.title || undefined}
@@ -123,6 +129,8 @@ export default function HubblePlot({ data, locale }: Props) {
       backgroundDataUrl={widget.json[0]?.url ?? undefined}
       xAxisLabel={t("widgets.hubble_plot.x_axis")}
       yAxisLabel={t("widgets.hubble_plot.y_axis")}
+      xAxisMax={widget.xAxisMax}
+      yAxisMax={widget.yAxisMax}
       {...slopeProps}
       isZoomable={!!widget.enableZoom}
     />
