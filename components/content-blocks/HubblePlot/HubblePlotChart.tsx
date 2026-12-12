@@ -1,5 +1,6 @@
 "use client";
 import useSWR from "swr";
+import { tickStep } from "d3-array";
 import InteractiveScatterPlot from "@rubin-epo/epo-widget-lib/InteractiveScatterPlot";
 import fetcher from "@/lib/api/fetcher";
 import * as Styled from "./styles";
@@ -17,6 +18,8 @@ interface HubblePlotChartProps {
   slope?: number;
   slopeLabel?: string;
   isZoomable?: boolean;
+  xAxisMax?: number | null;
+  yAxisMax?: number | null;
 }
 
 const size = 600;
@@ -24,10 +27,20 @@ const ticks = 5;
 const margins = { left: 90, bottom: 20, top: 0, right: 0 };
 const backgroundColor = "var(--neutral40, #b8b8b8)";
 
-const toAxis = (label: string, values: Array<number>) => {
-  const max = Math.max(...values);
+const toAxis = (
+  label: string,
+  values: Array<number>,
+  axisMax?: number | null
+) => {
+  const max = Math.max(axisMax ?? 0, ...values);
 
-  return { label, min: 0, max, step: max / ticks, guidelines: true };
+  return {
+    label,
+    min: 0,
+    max,
+    step: tickStep(0, max, ticks),
+    guidelines: true,
+  };
 };
 
 export default function HubblePlotChart({
@@ -36,6 +49,8 @@ export default function HubblePlotChart({
   backgroundDataUrl,
   xAxisLabel,
   yAxisLabel,
+  xAxisMax,
+  yAxisMax,
   slope,
   slopeLabel,
   isZoomable,
@@ -70,10 +85,12 @@ export default function HubblePlotChart({
           xAxis: toAxis(
             xAxisLabel,
             points.map(({ x }) => x),
+            xAxisMax
           ),
           yAxis: toAxis(
             yAxisLabel,
             points.map(({ y }) => y),
+            yAxisMax
           ),
           tooltip: ({ x, y, ...point }) => (
             <div>

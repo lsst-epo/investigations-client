@@ -1,0 +1,31 @@
+"use client";
+import styled from "styled-components";
+import BaseTable from "@/components/layout/Table";
+
+export const Wrapper = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  align-items: start;
+  inline-size: 100%;
+`
+
+/** The chart's `@container` queries size its text against this */
+export const ChartContainer = styled.div`
+  --tooltip-padding: 12px;
+  --tooltip-max-width: 15.625rem;
+  --tooltip-line-height: normal;
+  --tooltip-font-size: 0.9rem;
+
+  flex: 1 1 66%;
+  inline-size: 100%;
+  block-size: 100%;
+`;
+
+export const Table = styled(BaseTable)`
+  --table-font-size: 0.625rem;
+
+  flex: 1 1 34%;
+  align-self: start;
+  background-color: white;
+`
