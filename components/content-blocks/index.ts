@@ -23,7 +23,7 @@ export { default as Link } from "./Link";
 // Widgets
 export { default as BarGraphTool } from "./BarGraphTool";
 export { default as ScatterplotTool } from "./ScatterplotTool";
-export { default as HubblePlot } from "./HubblePlot";
+export { default as HubblePlotTool } from "./HubblePlotTool";
 export { default as CameraFilterTool } from "./CameraFilterTool";
 export { default as ColorFilterTool } from "./ColorFilterTool";
 export { default as FilterTool } from "./FilterTool";

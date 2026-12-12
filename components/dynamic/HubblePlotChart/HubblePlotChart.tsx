@@ -3,7 +3,6 @@ import useSWR from "swr";
 import { nice, tickStep } from "d3-array";
 import InteractiveScatterPlot from "@rubin-epo/epo-widget-lib/InteractiveScatterPlot";
 import fetcher from "@/lib/api/fetcher";
-import * as Styled from "./styles";
 
 type BackgroundPointsJson = {
   objects?: Array<{ id?: string | number; x: number; y: number }>;
@@ -17,6 +16,7 @@ interface HubblePlotChartProps {
   yAxisLabel: string;
   slope?: number;
   slopeLabel?: string;
+  onSlopeChange?: (slope: number) => void;
   isZoomable?: boolean;
   xAxisMax?: number | null;
   yAxisMax?: number | null;
@@ -55,6 +55,7 @@ export default function HubblePlotChart({
   yAxisMax,
   slope,
   slopeLabel,
+  onSlopeChange,
   isZoomable,
   width,
   height
@@ -78,37 +79,41 @@ export default function HubblePlotChart({
   ];
 
   return (
-    <Styled.ChartContainer>
-      <InteractiveScatterPlot
-        scatterplot={{
-          width: width || SIZE,
-          height: height || SIZE,
-          margins,
-          title,
-          data: { label: title, points },
-          xAxis: toAxis(
-            xAxisLabel,
-            points.map(({ x }) => x),
-            xAxisMax
-          ),
-          yAxis: toAxis(
-            yAxisLabel,
-            points.map(({ y }) => y),
-            yAxisMax
-          ),
-          tooltip: ({ x, y, ...point }) => (
-            <div>
-              Galaxy: {"id" in point && point.id}
-              <br />
-              {`${xAxisLabel}: ${x}`}
-              <br />
-              {`${yAxisLabel}: ${y}`}
-            </div>
-          ),
-        }}
-        trendline={{ variant: "slope", slope, label: slopeLabel }}
-        isZoomable={isZoomable}
-      />
-    </Styled.ChartContainer>
+    <InteractiveScatterPlot
+      scatterplot={{
+        width: width || SIZE,
+        height: height || SIZE,
+        margins,
+        title,
+        data: { label: title, points },
+        xAxis: toAxis(
+          xAxisLabel,
+          points.map(({ x }) => x),
+          xAxisMax
+        ),
+        yAxis: toAxis(
+          yAxisLabel,
+          points.map(({ y }) => y),
+          yAxisMax
+        ),
+        tooltip: ({ x, y, ...point }) => (
+          <div>
+            Galaxy: {"id" in point && point.id}
+            <br />
+            {`${xAxisLabel}: ${x}`}
+            <br />
+            {`${yAxisLabel}: ${y}`}
+          </div>
+        ),
+      }}
+      trendline={{
+        variant: "slope",
+        slope,
+        label: slopeLabel,
+        isInteractable: !!onSlopeChange,
+        onSlopeChange,
+      }}
+      isZoomable={isZoomable}
+    />
   );
 }

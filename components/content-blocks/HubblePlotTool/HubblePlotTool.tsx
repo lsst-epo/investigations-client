@@ -2,13 +2,13 @@ import { use } from "react";
 import { graphql, useFragment, FragmentType } from "@/gql/public-schema";
 import { BaseContentBlockProps } from "@/components/shapes";
 import { serverTranslation } from "@/lib/i18n/server";
-import HubblePlotChart from "./HubblePlotChart";
+import HubblePlotChart from "@/components/dynamic/HubblePlotChart/HubblePlotChart";
 import HubblePlotter from "@/dynamic/HubblePlotter/HubblePlotter";
 import RelationalPositionSim from "@rubin-epo/epo-widget-lib/RelationalPositionSim";
 import * as Styled from "./styles";
 
 const Fragment = graphql(`
-  fragment HubblePlotBlock on contentBlocks_hubblePlot_BlockType {
+  fragment HubblePlotToolBlock on contentBlocks_hubblePlot_BlockType {
     hubblePlotTool {
       ... on widgets_hubblePlot_Entry {
         __typename
@@ -60,7 +60,7 @@ const getSlope = (points: Array<{ x: number; y: number }>) => {
   return sumXX ? sumXY / sumXX : 0;
 };
 
-export default function HubblePlot({ data, locale }: Props) {
+export default function HubblePlotTool({ data, locale }: Props) {
   const { t } = use(serverTranslation(locale, "translation"));
   const { hubblePlotTool } = useFragment(Fragment, data);
 
@@ -125,17 +125,19 @@ export default function HubblePlot({ data, locale }: Props) {
       />
     </Styled.ChartContainer>
   ) : (
-    <HubblePlotChart
-      title={widget.title || undefined}
-      galaxies={galaxies}
-      backgroundDataUrl={widget.json[0]?.url ?? undefined}
-      xAxisLabel={t("widgets.hubble_plot.x_axis")}
-      yAxisLabel={t("widgets.hubble_plot.y_axis")}
-      xAxisMax={widget.xAxisMax}
-      yAxisMax={widget.yAxisMax}
-      {...slopeProps}
-      isZoomable={!!widget.enableZoom}
-    />
+    <Styled.ChartContainer>
+      <HubblePlotChart
+        title={widget.title || undefined}
+        galaxies={galaxies}
+        backgroundDataUrl={widget.json[0]?.url ?? undefined}
+        xAxisLabel={t("widgets.hubble_plot.x_axis")}
+        yAxisLabel={t("widgets.hubble_plot.y_axis")}
+        xAxisMax={widget.xAxisMax}
+        yAxisMax={widget.yAxisMax}
+        {...slopeProps}
+        isZoomable={!!widget.enableZoom}
+      />
+    </Styled.ChartContainer>
   );
 
   return widget.showRelationalPositionSim ? (
@@ -156,4 +158,4 @@ export default function HubblePlot({ data, locale }: Props) {
   );
 }
 
-HubblePlot.displayName = "ContentBlock.HubblePlot";
+HubblePlotTool.displayName = "ContentBlock.HubblePlotTool";
