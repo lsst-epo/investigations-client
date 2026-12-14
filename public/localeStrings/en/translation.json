@@ -308,7 +308,8 @@
     "hubble_plot": {
       "x_axis": "Distance (Mpc)",
       "y_axis": "Velocity (km/s)",
-      "slope": "slope = {{slope}}"
+      "slope": "slope = {{slope}}",
+      "hubble_constant": "Hubble Constant: {{value}} km/s/Mpc"
     }
   },
   "image": {

@@ -41,11 +41,11 @@ const Fragment = graphql(`
   }
 `);
 
-function formatNum(language: string, number?: number) {
+function formatNum({ language, maximumFractionDigits = 0, number }: {language: string, maximumFractionDigits?: number, number?: number}) {
   if (!number) return "";
 
   return new Intl.NumberFormat(language, {
-    maximumFractionDigits: 0
+    maximumFractionDigits
   }).format(number);
 }
 
@@ -76,8 +76,8 @@ const HubblePlotQuestion: FunctionComponent<
   const answer: Array<Record<string, unknown>> = (id && value?.[id]) || [];
   const rows = answer.map(({ id, name, distance, velocity }) => [
     { children: String(name ?? id), isHeader: true },
-    { children: distance ? `${formatNum(language, distance as number)} km/s` : "" },
-    { children: velocity ? `${formatNum(language, velocity as number)} Mpc` : "" },
+    { children: distance ? `${formatNum({language, number: distance as number})} km/s` : "" },
+    { children: velocity ? `${formatNum({language, number: velocity as number})} Mpc` : "" },
   ]);
 
   return isEditable ? (
@@ -110,6 +110,13 @@ const HubblePlotQuestion: FunctionComponent<
       {...{ instructions }}
     >
       <Styled.ChartContainer>
+        {slope !== undefined && (
+          <Styled.HubbleConstant>
+            {t("widgets.hubble_plot.hubble_constant", {
+              value: formatNum({language, maximumFractionDigits: 1, number: slope}),
+            })}
+          </Styled.HubbleConstant>
+        )}
         <HubblePlotChart
           title={title || undefined}
           galaxies={galaxies}

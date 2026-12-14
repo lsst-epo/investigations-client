@@ -290,7 +290,8 @@
     "hubble_plot": {
       "x_axis": "Distancia (Mpc)",
       "y_axis": "Velocidad (km/s)",
-      "slope": "pendiente = {{slope}}"
+      "slope": "pendiente = {{slope}}",
+      "hubble_constant": "Constante de Hubble: {{value}} km/s/Mpc"
     }
   },
   "image": {
