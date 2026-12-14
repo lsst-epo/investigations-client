@@ -14,6 +14,7 @@ interface HubblePlotterProps {
   yAxisMax?: number | null;
   value?: Galaxies;
   onChange?: (galaxies: Galaxies) => void;
+  isDisplayOnly?: boolean;
 }
 
 export default function HubblePlotter({
@@ -24,6 +25,7 @@ export default function HubblePlotter({
   yAxisMax,
   value,
   onChange,
+  isDisplayOnly,
 }: HubblePlotterProps) {
   const plotterGalaxies = galaxies.map(({ id, x, y, fill }) => ({
     id,
@@ -40,7 +42,7 @@ export default function HubblePlotter({
       value={value ?? plotterGalaxies}
       userHubblePlotCallback={(_, updated) => onChange?.(updated)}
       options={{
-        createUserHubblePlot: id,
+        createUserHubblePlot: isDisplayOnly ? undefined : id,
         domain: [
           [0, Math.max(xAxisMax ?? 0, ...galaxies.map(({ x }) => x))],
           [0, Math.max(yAxisMax ?? 0, ...galaxies.map(({ y }) => y))],
