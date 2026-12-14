@@ -11,6 +11,7 @@ import type {
   Tabular,
   Text,
   Textarea,
+  Widget,
 } from "@/types/questions";
 import ReadOnlyCell, {
   ReadOnlyPart,
@@ -21,9 +22,11 @@ export interface Cell {
   id: string | null;
   equation: string | null;
   text: string | null;
-  answerType?: Text | Textarea | NumberQuestion | Tabular | Multipart;
+  answerType?: Text | Textarea | NumberQuestion | Tabular | Multipart | Widget;
   options?: Array<Option>;
   parts?: Array<ReadOnlyPart>;
+  widgetType?: string;
+  distance?: number | null;
 }
 
 export interface HeaderCell {
@@ -59,14 +62,21 @@ const buildQuestionCell = (
   questionId: string,
   readOnly = false
 ): TableCell => {
-  const { id, answerType, options, parts } = cell;
+  const { id, answerType, options, parts, widgetType, distance } = cell;
 
   if (!id) return {};
 
   if (readOnly) {
+    // If the widget is a source selector, pass the distance
+    const data = widgetType === "questionWidgetsBlock_sourceSelectorBlock_BlockType" ? {
+      distance
+    } : {};
+
     return {
       id,
-      children: <ReadOnlyCell {...{ id, questionId, options, answerType, parts }} />,
+      children: <ReadOnlyCell
+          {...{ id, questionId, options, answerType, parts, widgetType, data }}
+        />,
     };
   } else {
     const Question = answerType && QuestionsMap[answerType];
@@ -81,7 +91,7 @@ const buildQuestionCell = (
 };
 
 const buildPreviousQuestion = ({ question }) => {
-  const [{ id, answerType, rows, parts }] = question;
+  const [{ id, answerType, rows, parts, questionWidgetsBlock }] = question;
 
   if (answerType === "tabular") {
     return buildRows(rows.slice(-1), id, {
@@ -90,7 +100,13 @@ const buildPreviousQuestion = ({ question }) => {
     }).flat();
   }
 
-  return [buildQuestionCell({ id, answerType, parts }, id, true)];
+  const [widget] = questionWidgetsBlock ?? [];
+  const widgetType = widget?.__typename;
+  const distance = widget?.sourceSelector?.[0]?.dataset?.[0]?.distance;
+
+  return [
+    buildQuestionCell({ id, answerType, parts, widgetType, distance }, id, true),
+  ];
 };
 
 export const buildRows = (

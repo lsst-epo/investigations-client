@@ -42,6 +42,20 @@ const Fragment = graphql(`
               ... on questions_default_Entry {
                 id
                 answerType
+                questionWidgetsBlock {
+                  __typename
+                  ... on questionWidgetsBlock_sourceSelectorBlock_BlockType {
+                    sourceSelector {
+                      ... on widgets_sourceSelector_Entry {
+                        dataset {
+                          ... on datasets_supernovaGalaxyObservations_Entry {
+                            distance
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
                 rows: questionTable {
                   ... on questionTable_BlockType {
                     cells: tableCell {
