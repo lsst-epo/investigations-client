@@ -24,6 +24,7 @@ const Fragment = graphql(`
           ...MagnitudeScatterPlotBlock
           ...OrbitalSimWidget
           ...SortableTableWidget
+          ...HubblePlotToolBlock
         }
       }
       ... on contentBlocks_colRight_BlockType {
@@ -45,6 +46,7 @@ const Fragment = graphql(`
           ...MagnitudeScatterPlotBlock
           ...OrbitalSimWidget
           ...SortableTableWidget
+          ...HubblePlotToolBlock
         }
       }
     }

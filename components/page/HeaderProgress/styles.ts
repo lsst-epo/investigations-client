@@ -5,11 +5,11 @@ import {
 } from "@rubin-epo/epo-react-lib";
 
 const colors = [
-  "#019305",
-  "var(--turquoise85,#12726c)",
-  "#006DA8",
-  "#8C65A5",
-  "#F0B670",
+  "var(--color-rubin-green-300, #019305)",
+  "var(--turquoise85, #12726c)",
+  "var(--color-rubin-blue-200, #006da8)",
+  "var(--color-rubin-purple-300, #583671)",
+  "var(--color-rubin-orange-200, #fab364)",
 ];
 
 export const HeaderProgress = styled.ul<{

@@ -16,6 +16,8 @@ export const blockMap: Record<
   contentBlocks_image_BlockType: Blocks.Image,
   contentBlocks_questionBlock_BlockType: Blocks.Questions,
   contentBlocks_barGraphTool_BlockType: Blocks.BarGraphTool,
+  contentBlocks_scatterplotTool_BlockType: Blocks.ScatterplotTool,
+  contentBlocks_hubblePlot_BlockType: Blocks.HubblePlotTool,
   contentBlocks_magnitudeScatterPlot_BlockType: Blocks.MagnitudeScatterPlot,
   contentBlocks_filterTool_BlockType: Blocks.FilterTool,
   contentBlocks_cameraFilterTool_BlockType: Blocks.CameraFilterTool,
@@ -37,6 +39,7 @@ export const blockMap: Record<
   contentBlocks_simpleTable_BlockType: Blocks.SimpleTable,
   contentBlocks_link_BlockType: Blocks.Link,
   contentBlocks_assessmentVideo_BlockType: Blocks.AssessmentVideo,
+  contentBlocks_masterDetailView_BlockType: Blocks.MasterDetailView,
 };
 
 const Fragment = graphql(`
@@ -50,6 +53,8 @@ const Fragment = graphql(`
     ...TableBlock
     ...QuestionsBlock
     ...BarGraphToolBlock
+    ...ScatterplotToolBlock
+    ...HubblePlotToolBlock
     ...FilterToolBlock
     ...ReferenceBlock
     ...ColorFilterToolBlock
@@ -64,6 +69,7 @@ const Fragment = graphql(`
     ...SimpleTableBlock
     ...LinkBlock
     ...AssessmentVideoBlock
+    ...MasterDetailViewBlock
   }
 `);
 

@@ -26462,6 +26462,8 @@ export type ScatterPlotDatasets_Dataset_BlockType = ElementInterface & MatrixBlo
   title?: Maybe<Scalars['String']['output']>;
   /** Whether the element has been soft-deleted. */
   trashed?: Maybe<Scalars['Boolean']['output']>;
+  trendLineDirection?: Maybe<Scalars['String']['output']>;
+  trendLineLabel?: Maybe<Scalars['String']['output']>;
   /** The handle of the matrix block’s type. */
   typeHandle: Scalars['String']['output'];
   /** The ID of the matrix block’s type. */
@@ -26534,6 +26536,11 @@ export type ScatterPlotDatasets_Dataset_BlockTypePlotPointsArgs = {
   volumeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   width?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   withTransforms?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type ScatterPlotDatasets_Dataset_BlockTypeTrendLineDirectionArgs = {
+  label?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 export type SimpleTable_MatrixField = SimpleTable_TableRow_BlockType;
@@ -28988,6 +28995,8 @@ export type Widgets_HubblePlot_Entry = ElementInterface & EntryInterface & {
   uri?: Maybe<Scalars['String']['output']>;
   /** The element’s full URL */
   url?: Maybe<Scalars['String']['output']>;
+  xAxisMax?: Maybe<Scalars['Number']['output']>;
+  yAxisMax?: Maybe<Scalars['Number']['output']>;
 };
 
 
