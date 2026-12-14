@@ -37,5 +37,4 @@ export const Table = styled(BaseTable)`
 export const HubbleConstant = styled.p`
   margin-block-end: 1rem;
   margin-inline-start: 1rem;
-  font-weight: var(--FONT_WEIGHT_BOLD, 600);
 `;

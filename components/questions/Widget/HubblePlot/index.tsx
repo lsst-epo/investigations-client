@@ -85,7 +85,7 @@ const HubblePlotQuestion: FunctionComponent<
       title={title || ""}
       {...{ instructions }}
     >
-      <Styled.Table
+      {/* <Styled.Table
         rows={rows}
         header={[
           { children: "" },
@@ -93,7 +93,7 @@ const HubblePlotQuestion: FunctionComponent<
           { children: t("widgets.hubble_plot.y_axis") },
         ]}
         tableStyle="white"
-      />
+      /> */}
       <Styled.ChartContainer>
         <HubblePlotter
           id={id ?? "hubblePlot"}
@@ -110,13 +110,6 @@ const HubblePlotQuestion: FunctionComponent<
       {...{ instructions }}
     >
       <Styled.ChartContainer>
-        {slope !== undefined && (
-          <Styled.HubbleConstant>
-            {t("widgets.hubble_plot.hubble_constant", {
-              value: formatNum({language, maximumFractionDigits: 1, number: slope}),
-            })}
-          </Styled.HubbleConstant>
-        )}
         <HubblePlotChart
           title={title || undefined}
           galaxies={galaxies}
@@ -135,6 +128,13 @@ const HubblePlotQuestion: FunctionComponent<
           isZoomable={!!enableZoom}
         />
       </Styled.ChartContainer>
+      {slope !== undefined && (
+        <Styled.HubbleConstant>
+          {t("widgets.hubble_plot.hubble_constant", {
+            value: formatNum({language, maximumFractionDigits: 1, number: slope}),
+          })}
+        </Styled.HubbleConstant>
+      )}
     </WidgetContainerWithModal>
   ) : null;
 };

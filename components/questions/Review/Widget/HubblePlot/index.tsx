@@ -77,7 +77,7 @@ const HubblePlotReview: FunctionComponent<WidgetReviewProps> = ({
 
     return (
       <Styled.Wrapper>
-        <Styled.Table
+        {/* <Styled.Table
           rows={rows}
           header={[
             { children: "" },
@@ -85,7 +85,7 @@ const HubblePlotReview: FunctionComponent<WidgetReviewProps> = ({
             { children: t("widgets.hubble_plot.y_axis") },
           ]}
           tableStyle="white"
-        />
+        /> */}
         <Styled.ChartContainer>
           <HubblePlotter
             id={id ?? "hubblePlot"}
@@ -106,11 +106,6 @@ const HubblePlotReview: FunctionComponent<WidgetReviewProps> = ({
 
     return (
       <Styled.ChartContainer>
-        <Styled.HubbleConstant>
-          {t("widgets.hubble_plot.hubble_constant", {
-            value: formatNum(language, slope, 1),
-          })}
-        </Styled.HubbleConstant>
         <HubblePlotChart
           title={title || undefined}
           galaxies={galaxies}
@@ -124,6 +119,11 @@ const HubblePlotReview: FunctionComponent<WidgetReviewProps> = ({
             slope: slope.toFixed(1),
           })}
         />
+        <Styled.HubbleConstant>
+          {t("widgets.hubble_plot.hubble_constant", {
+            value: formatNum(language, slope, 1),
+          })}
+        </Styled.HubbleConstant>
       </Styled.ChartContainer>
     );
   }

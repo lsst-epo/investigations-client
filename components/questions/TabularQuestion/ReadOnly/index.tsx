@@ -13,7 +13,7 @@ import * as Styled from "./styles";
 import { Option } from "@/components/shapes/option";
 import { getLabelByValue } from "@/components/questions/utils";
 import { notNull } from "@/lib/utils";
-import type { Text, Textarea, NumberQuestion, Tabular, Multipart, MultipartQuestionType } from "@/types/questions";
+import type { Text, Textarea, NumberQuestion, Tabular, Multipart, MultipartQuestionType, Widget } from "@/types/questions";
 
 export interface ReadOnlyPart {
   id: string;
@@ -27,8 +27,12 @@ interface ReadOnlyCellProps {
   id: string;
   options?: Array<Option>;
   // Pass in the answer type so we know for sure what type of data "answer" is.
-  answerType?: Text | Textarea | NumberQuestion | Tabular | Multipart;
+  answerType?: Text | Textarea | NumberQuestion | Tabular | Multipart | Widget;
   parts?: Array<ReadOnlyPart>;
+  widgetType?: string;
+  data?: {
+    distance?: number | null;
+  }
 }
 
 const isObject = (value: unknown): value is object =>
@@ -69,12 +73,27 @@ const ReadOnlyCell: FunctionComponent<ReadOnlyCellProps> = ({
   id,
   answerType,
   parts,
+  widgetType,
+  data,
 }) => {
   const { answer } = useAnswer<
     WidgetInput | TextInput | NumberInput | SelectInput | MultipartQuestionData
   >(questionId);
   const isTabularChild = isObject(answer);
   const cellValue = isTabularChild ? answer[id] : answer;
+
+  if (
+    answerType === "widget" &&
+    widgetType === "questionWidgetsBlock_sourceSelectorBlock_BlockType"
+  ) {
+    if (!isObject(answer)) return null;
+
+    return (
+      <Styled.ReadOnly data-readonly="true">
+        <pre>{JSON.stringify({ ...answer, distance: data?.distance }, null, 2)}</pre>
+      </Styled.ReadOnly>
+    );
+  }
 
   if (answerType === "multiPart" && parts && isTabularChild) {
     return <ReadOnlyMultipart answers={answer as MultipartQuestionData} parts={parts} />;
