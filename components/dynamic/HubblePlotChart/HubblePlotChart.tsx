@@ -42,6 +42,7 @@ const toAxis = (
     max,
     step: tickStep(0, max, ticks),
     guidelines: true,
+    padded: false,
   };
 };
 
