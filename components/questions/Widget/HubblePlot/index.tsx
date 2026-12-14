@@ -5,6 +5,7 @@ import isNull from "lodash/isNull";
 import { graphql, useFragment, FragmentType } from "@/gql/public-schema";
 import WidgetContainerWithModal from "@/components/layout/WidgetContainerWithModal";
 import HubblePlotter from "@/components/dynamic/HubblePlotter";
+import ResetButton from "@/components/atomic/ResetButton";
 import { WidgetQuestion } from "..";
 import * as Styled from "./styles";
 import HubblePlotChart from "@/components/dynamic/HubblePlotChart";
@@ -73,27 +74,17 @@ const HubblePlotQuestion: FunctionComponent<
 
   const slope = value?.slope as number | undefined;
 
-  const answer: Array<Record<string, unknown>> = (id && value?.[id]) || [];
-  const rows = answer.map(({ id, name, distance, velocity }) => [
-    { children: String(name ?? id), isHeader: true },
-    { children: distance ? `${formatNum({language, number: distance as number})} km/s` : "" },
-    { children: velocity ? `${formatNum({language, number: velocity as number})} Mpc` : "" },
-  ]);
-
   return isEditable ? (
     <WidgetContainerWithModal
       title={title || ""}
+      caption={
+        <ResetButton
+          isDisabled={!id || !value?.[id]}
+          onResetCallback={() => id && onChangeCallback?.({ [id]: undefined })}
+        />
+      }
       {...{ instructions }}
     >
-      {/* <Styled.Table
-        rows={rows}
-        header={[
-          { children: "" },
-          { children: t("widgets.hubble_plot.x_axis") },
-          { children: t("widgets.hubble_plot.y_axis") },
-        ]}
-        tableStyle="white"
-      /> */}
       <Styled.ChartContainer>
         <HubblePlotter
           id={id ?? "hubblePlot"}
@@ -107,6 +98,12 @@ const HubblePlotQuestion: FunctionComponent<
   ) : showSlopeLine ? (
     <WidgetContainerWithModal
       title={title || ""}
+      caption={
+        <ResetButton
+          isDisabled={slope === undefined}
+          onResetCallback={() => onChangeCallback?.({ slope: undefined })}
+        />
+      }
       {...{ instructions }}
     >
       <Styled.ChartContainer>
