@@ -1431,6 +1431,8 @@ export type EntryCriteriaInput = {
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   /** Narrows the query results based on a reference string. */
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   /** Narrows the query results to elements that relate to the provided element IDs. This argument is ignored, if `relatedToAll` is also used. */
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -1459,6 +1461,7 @@ export type EntryCriteriaInput = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   /** Determines which site(s) the elements should be queried in. Defaults to the current (requested) site. */
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   /** Determines which site(s) the elements should be queried in. Defaults to the current (requested) site. */
@@ -1679,6 +1682,8 @@ export type EntryInterfaceAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -1696,6 +1701,7 @@ export type EntryInterfaceAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -1790,6 +1796,8 @@ export type EntryInterfaceChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -1807,6 +1815,7 @@ export type EntryInterfaceChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -1901,6 +1910,8 @@ export type EntryInterfaceDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -1918,6 +1929,7 @@ export type EntryInterfaceDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -2012,6 +2024,8 @@ export type EntryInterfaceLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -2029,6 +2043,7 @@ export type EntryInterfaceLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -2123,6 +2138,8 @@ export type EntryInterfaceNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -2140,6 +2157,7 @@ export type EntryInterfaceNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -2234,6 +2252,8 @@ export type EntryInterfaceParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -2251,6 +2271,7 @@ export type EntryInterfaceParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -2345,6 +2366,8 @@ export type EntryInterfacePrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -2362,6 +2385,7 @@ export type EntryInterfacePrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -3202,6 +3226,8 @@ export type QueryDatasetsEntriesArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -3217,6 +3243,7 @@ export type QueryDatasetsEntriesArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -3310,6 +3337,8 @@ export type QueryEntriesArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -3327,6 +3356,7 @@ export type QueryEntriesArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -3420,6 +3450,8 @@ export type QueryEntryArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -3437,6 +3469,7 @@ export type QueryEntryArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -3530,6 +3563,8 @@ export type QueryEntryCountArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -3547,6 +3582,7 @@ export type QueryEntryCountArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -3712,6 +3748,8 @@ export type QueryHomepageEntriesArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -3727,6 +3765,7 @@ export type QueryHomepageEntriesArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -3820,6 +3859,8 @@ export type QueryInvestigationsEntriesArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -3835,6 +3876,7 @@ export type QueryInvestigationsEntriesArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -3928,6 +3970,8 @@ export type QueryPagesEntriesArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -3943,6 +3987,7 @@ export type QueryPagesEntriesArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -4036,6 +4081,8 @@ export type QueryQuestionsEntriesArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -4051,6 +4098,7 @@ export type QueryQuestionsEntriesArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -4144,6 +4192,8 @@ export type QueryReferenceContentEntriesArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -4159,6 +4209,7 @@ export type QueryReferenceContentEntriesArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -4252,6 +4303,8 @@ export type QueryWidgetsEntriesArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -4267,6 +4320,7 @@ export type QueryWidgetsEntriesArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -4763,6 +4817,7 @@ export type AlertSources_Source_BlockType = ElementInterface & MatrixBlockInterf
   dateCreated?: Maybe<Scalars['DateTime']['output']>;
   /** The date the element was last updated. */
   dateUpdated?: Maybe<Scalars['DateTime']['output']>;
+  distance?: Maybe<Scalars['String']['output']>;
   /** Whether the element is enabled. */
   enabled?: Maybe<Scalars['Boolean']['output']>;
   /** The ID of the field that owns the matrix block. */
@@ -4802,6 +4857,7 @@ export type AlertSources_Source_BlockType = ElementInterface & MatrixBlockInterf
   uid?: Maybe<Scalars['String']['output']>;
   /** The element’s URI. */
   uri?: Maybe<Scalars['String']['output']>;
+  velocity?: Maybe<Scalars['String']['output']>;
   xCoord?: Maybe<Scalars['Number']['output']>;
   yCoord?: Maybe<Scalars['Number']['output']>;
 };
@@ -5345,7 +5401,7 @@ export type ComplexTable_BlockTypeComplexTableRowArgs = {
 
 export type ComplexTable_SuperTableField = ComplexTable_BlockType;
 
-export type ContentBlocks_NeoField = ContentBlocks_AssessmentVideo_BlockType | ContentBlocks_BarGraphTool_BlockType | ContentBlocks_Callout_BlockType | ContentBlocks_CameraFilterTool_BlockType | ContentBlocks_ColLeft_BlockType | ContentBlocks_ColRight_BlockType | ContentBlocks_ColorFilterToolBlock_BlockType | ContentBlocks_ComplexTable_BlockType | ContentBlocks_CtaGrid_BlockType | ContentBlocks_Cta_BlockType | ContentBlocks_DownloadList_BlockType | ContentBlocks_Equation_BlockType | ContentBlocks_FilterTool_BlockType | ContentBlocks_Group_BlockType | ContentBlocks_HubblePlot_BlockType | ContentBlocks_Image_BlockType | ContentBlocks_Link_BlockType | ContentBlocks_MagnitudeScatterPlot_BlockType | ContentBlocks_MasterDetailView_BlockType | ContentBlocks_OrbitalSimWidget_BlockType | ContentBlocks_QuestionBlock_BlockType | ContentBlocks_ReferenceBlock_BlockType | ContentBlocks_ScatterplotTool_BlockType | ContentBlocks_SimpleTable_BlockType | ContentBlocks_SortableTable_BlockType | ContentBlocks_SupernovaDistanceDistribution_BlockType | ContentBlocks_Table_BlockType | ContentBlocks_Text_BlockType | ContentBlocks_TwoColumnContainer_BlockType | ContentBlocks_Video_BlockType;
+export type ContentBlocks_NeoField = ContentBlocks_AssessmentVideo_BlockType | ContentBlocks_BarGraphTool_BlockType | ContentBlocks_Callout_BlockType | ContentBlocks_CameraFilterTool_BlockType | ContentBlocks_ColLeft_BlockType | ContentBlocks_ColRight_BlockType | ContentBlocks_ColorFilterToolBlock_BlockType | ContentBlocks_ComplexTable_BlockType | ContentBlocks_CtaGrid_BlockType | ContentBlocks_Cta_BlockType | ContentBlocks_DownloadList_BlockType | ContentBlocks_Equation_BlockType | ContentBlocks_FilterTool_BlockType | ContentBlocks_Group_BlockType | ContentBlocks_HubblePlot_BlockType | ContentBlocks_HubblePlotter_BlockType | ContentBlocks_Image_BlockType | ContentBlocks_Link_BlockType | ContentBlocks_MagnitudeScatterPlot_BlockType | ContentBlocks_MasterDetailView_BlockType | ContentBlocks_OrbitalSimWidget_BlockType | ContentBlocks_QuestionBlock_BlockType | ContentBlocks_ReferenceBlock_BlockType | ContentBlocks_ScatterplotTool_BlockType | ContentBlocks_SimpleTable_BlockType | ContentBlocks_SortableTable_BlockType | ContentBlocks_SupernovaDistanceDistribution_BlockType | ContentBlocks_Table_BlockType | ContentBlocks_Text_BlockType | ContentBlocks_TwoColumnContainer_BlockType | ContentBlocks_Video_BlockType;
 
 export type ContentBlocks_AssessmentVideo_BlockType = ElementInterface & NeoBlockInterface & {
   __typename?: 'contentBlocks_assessmentVideo_BlockType';
@@ -5672,6 +5728,8 @@ export type ContentBlocks_Callout_BlockTypeCalloutArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -5689,6 +5747,7 @@ export type ContentBlocks_Callout_BlockTypeCalloutArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -6008,6 +6067,8 @@ export type ContentBlocks_ColorFilterToolBlock_BlockTypeColorFilterToolArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -6025,6 +6086,7 @@ export type ContentBlocks_ColorFilterToolBlock_BlockTypeColorFilterToolArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -6714,6 +6776,8 @@ export type ContentBlocks_HubblePlot_BlockTypeHubblePlotToolArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -6731,6 +6795,176 @@ export type ContentBlocks_HubblePlot_BlockTypeHubblePlotToolArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
+  site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  structureId?: InputMaybe<Scalars['Int']['input']>;
+  text?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  trendLineDirection?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  trendLineLabel?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  type?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  widgetInstructions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  withStructure?: InputMaybe<Scalars['Boolean']['input']>;
+  xAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  xAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+};
+
+export type ContentBlocks_HubblePlotter_BlockType = ElementInterface & NeoBlockInterface & {
+  __typename?: 'contentBlocks_hubblePlotter_BlockType';
+  /** Return a number of related elements for a field. */
+  _count?: Maybe<Scalars['Int']['output']>;
+  /** Whether the element is archived. */
+  archived?: Maybe<Scalars['Boolean']['output']>;
+  /** The date the element was created. */
+  dateCreated?: Maybe<Scalars['DateTime']['output']>;
+  /** The date the element was last updated. */
+  dateUpdated?: Maybe<Scalars['DateTime']['output']>;
+  /** Whether the element is enabled. */
+  enabled?: Maybe<Scalars['Boolean']['output']>;
+  /** The ID of the field that owns the Neo block. */
+  fieldId?: Maybe<Scalars['Int']['output']>;
+  hubblePlotterTool: Array<Maybe<EntryInterface>>;
+  /** The ID of the entity */
+  id?: Maybe<Scalars['ID']['output']>;
+  /** The language of the site element is associated with. */
+  language?: Maybe<Scalars['String']['output']>;
+  /** The Neo block’s level. */
+  level?: Maybe<Scalars['Int']['output']>;
+  /** The ID of the primary owner of the Neo block. */
+  primaryOwnerId?: Maybe<Scalars['Int']['output']>;
+  /** The element’s search score, if the `search` parameter was used when querying for the element. */
+  searchScore?: Maybe<Scalars['Int']['output']>;
+  /** The handle of the site the element is associated with. */
+  siteHandle?: Maybe<Scalars['String']['output']>;
+  /** The ID of the site the element is associated with. */
+  siteId?: Maybe<Scalars['Int']['output']>;
+  /** The unique identifier for an element-site relation. */
+  siteSettingsId?: Maybe<Scalars['ID']['output']>;
+  /** The element’s slug. */
+  slug?: Maybe<Scalars['String']['output']>;
+  /** The sort order of the Neo block within the owner element field. */
+  sortOrder?: Maybe<Scalars['Int']['output']>;
+  /** The element’s status. */
+  status?: Maybe<Scalars['String']['output']>;
+  /** The element’s title. */
+  title?: Maybe<Scalars['String']['output']>;
+  /** Whether the element has been soft-deleted. */
+  trashed?: Maybe<Scalars['Boolean']['output']>;
+  /** The handle of the Neo block’s type. */
+  typeHandle?: Maybe<Scalars['String']['output']>;
+  /** The ID of the Neo block’s type. */
+  typeId?: Maybe<Scalars['Int']['output']>;
+  /** The UID of the entity */
+  uid?: Maybe<Scalars['String']['output']>;
+  /** The element’s URI. */
+  uri?: Maybe<Scalars['String']['output']>;
+};
+
+
+export type ContentBlocks_HubblePlotter_BlockType_CountArgs = {
+  field: Scalars['String']['input'];
+};
+
+
+export type ContentBlocks_HubblePlotter_BlockTypeHubblePlotterToolArgs = {
+  addTimeControls?: InputMaybe<Scalars['Boolean']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  allowOrbitRotation?: InputMaybe<Scalars['Boolean']['input']>;
+  ancestorDist?: InputMaybe<Scalars['Int']['input']>;
+  ancestorOf?: InputMaybe<Scalars['Int']['input']>;
+  answerType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorGroup?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  authorGroupId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  containsSwappableOrbits?: InputMaybe<Scalars['Boolean']['input']>;
+  dataset?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dec?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  defaultZoom?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  descendantDist?: InputMaybe<Scalars['Int']['input']>;
+  descendantOf?: InputMaybe<Scalars['Int']['input']>;
+  description?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  displayName?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  distance?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  editable?: InputMaybe<Scalars['Boolean']['input']>;
+  enableZoom?: InputMaybe<Scalars['Boolean']['input']>;
+  equation?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  expiryDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  featuredImage?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filter?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterColorOptions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterToolActions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  galacticLatitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  galacticLongitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hasDescendants?: InputMaybe<Scalars['Boolean']['input']>;
+  hasMovingSource?: InputMaybe<Scalars['Boolean']['input']>;
+  hasSavePoint?: InputMaybe<Scalars['Boolean']['input']>;
+  header?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hideTitle?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  image?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  imageAlbum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  includeScatterPlot?: InputMaybe<Scalars['Boolean']['input']>;
+  investigationEntries?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  isEditable?: InputMaybe<Scalars['Boolean']['input']>;
+  isVisible?: InputMaybe<Scalars['Boolean']['input']>;
+  json?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  leaves?: InputMaybe<Scalars['Boolean']['input']>;
+  level?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  linkTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  maximum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  minimum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mixedLink?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mjd?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  nextSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  pageType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  plotPoints?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  positionedAfter?: InputMaybe<Scalars['Int']['input']>;
+  positionedBefore?: InputMaybe<Scalars['Int']['input']>;
+  postDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  precision?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  prevSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAssets?: InputMaybe<Array<InputMaybe<AssetCriteriaInput>>>;
+  relatedToCategories?: InputMaybe<Array<InputMaybe<CategoryCriteriaInput>>>;
+  relatedToEntries?: InputMaybe<Array<InputMaybe<EntryCriteriaInput>>>;
+  relatedToTags?: InputMaybe<Array<InputMaybe<TagCriteriaInput>>>;
+  relatedToUsers?: InputMaybe<Array<InputMaybe<UserCriteriaInput>>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  searchTermOptions?: InputMaybe<SearchTermOptions>;
+  section?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sectionId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  showDetailsOnSelect?: InputMaybe<Scalars['Boolean']['input']>;
+  showDetailsTable?: InputMaybe<Scalars['Boolean']['input']>;
+  showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
+  showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
+  showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -7069,6 +7303,8 @@ export type ContentBlocks_MagnitudeScatterPlot_BlockTypeLightCurveToolArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -7086,6 +7322,7 @@ export type ContentBlocks_MagnitudeScatterPlot_BlockTypeLightCurveToolArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -7327,6 +7564,8 @@ export type ContentBlocks_OrbitalSimWidget_BlockTypeOrbitalSimToolArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -7344,6 +7583,7 @@ export type ContentBlocks_OrbitalSimWidget_BlockTypeOrbitalSimToolArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -7493,6 +7733,8 @@ export type ContentBlocks_QuestionBlock_BlockTypeQuestionEntriesArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -7510,6 +7752,7 @@ export type ContentBlocks_QuestionBlock_BlockTypeQuestionEntriesArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -7659,6 +7902,8 @@ export type ContentBlocks_ReferenceBlock_BlockTypeReferenceEntriesArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -7676,6 +7921,7 @@ export type ContentBlocks_ReferenceBlock_BlockTypeReferenceEntriesArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -8094,6 +8340,8 @@ export type ContentBlocks_SortableTable_BlockTypeSortableTableWidgetArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -8111,6 +8359,7 @@ export type ContentBlocks_SortableTable_BlockTypeSortableTableWidgetArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -8333,6 +8582,8 @@ export type ContentBlocks_SupernovaDistanceDistribution_BlockTypeQuestionEntries
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -8350,6 +8601,7 @@ export type ContentBlocks_SupernovaDistanceDistribution_BlockTypeQuestionEntries
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -9362,6 +9614,8 @@ export type Datasets_HistogramDataset_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -9379,6 +9633,7 @@ export type Datasets_HistogramDataset_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -9472,6 +9727,8 @@ export type Datasets_HistogramDataset_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -9489,6 +9746,7 @@ export type Datasets_HistogramDataset_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -9582,6 +9840,8 @@ export type Datasets_HistogramDataset_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -9599,6 +9859,7 @@ export type Datasets_HistogramDataset_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -9728,6 +9989,8 @@ export type Datasets_HistogramDataset_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -9745,6 +10008,7 @@ export type Datasets_HistogramDataset_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -9838,6 +10102,8 @@ export type Datasets_HistogramDataset_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -9855,6 +10121,7 @@ export type Datasets_HistogramDataset_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -9948,6 +10215,8 @@ export type Datasets_HistogramDataset_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -9965,6 +10234,7 @@ export type Datasets_HistogramDataset_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -10058,6 +10328,8 @@ export type Datasets_HistogramDataset_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -10075,6 +10347,7 @@ export type Datasets_HistogramDataset_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -10282,6 +10555,8 @@ export type Datasets_OrbitalSimOrbits_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -10299,6 +10574,7 @@ export type Datasets_OrbitalSimOrbits_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -10392,6 +10668,8 @@ export type Datasets_OrbitalSimOrbits_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -10409,6 +10687,7 @@ export type Datasets_OrbitalSimOrbits_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -10502,6 +10781,8 @@ export type Datasets_OrbitalSimOrbits_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -10519,6 +10800,7 @@ export type Datasets_OrbitalSimOrbits_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -10657,6 +10939,8 @@ export type Datasets_OrbitalSimOrbits_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -10674,6 +10958,7 @@ export type Datasets_OrbitalSimOrbits_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -10767,6 +11052,8 @@ export type Datasets_OrbitalSimOrbits_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -10784,6 +11071,7 @@ export type Datasets_OrbitalSimOrbits_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -10877,6 +11165,8 @@ export type Datasets_OrbitalSimOrbits_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -10894,6 +11184,7 @@ export type Datasets_OrbitalSimOrbits_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -10987,6 +11278,8 @@ export type Datasets_OrbitalSimOrbits_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -11004,6 +11297,7 @@ export type Datasets_OrbitalSimOrbits_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -11211,6 +11505,8 @@ export type Datasets_SortableTableData_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -11228,6 +11524,7 @@ export type Datasets_SortableTableData_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -11321,6 +11618,8 @@ export type Datasets_SortableTableData_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -11338,6 +11637,7 @@ export type Datasets_SortableTableData_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -11431,6 +11731,8 @@ export type Datasets_SortableTableData_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -11448,6 +11750,7 @@ export type Datasets_SortableTableData_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -11586,6 +11889,8 @@ export type Datasets_SortableTableData_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -11603,6 +11908,7 @@ export type Datasets_SortableTableData_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -11696,6 +12002,8 @@ export type Datasets_SortableTableData_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -11713,6 +12021,7 @@ export type Datasets_SortableTableData_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -11806,6 +12115,8 @@ export type Datasets_SortableTableData_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -11823,6 +12134,7 @@ export type Datasets_SortableTableData_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -11916,6 +12228,8 @@ export type Datasets_SortableTableData_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -11933,6 +12247,7 @@ export type Datasets_SortableTableData_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -12145,6 +12460,8 @@ export type Datasets_StarCluster_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -12162,6 +12479,7 @@ export type Datasets_StarCluster_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -12255,6 +12573,8 @@ export type Datasets_StarCluster_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -12272,6 +12592,7 @@ export type Datasets_StarCluster_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -12365,6 +12686,8 @@ export type Datasets_StarCluster_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -12382,6 +12705,7 @@ export type Datasets_StarCluster_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -12520,6 +12844,8 @@ export type Datasets_StarCluster_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -12537,6 +12863,7 @@ export type Datasets_StarCluster_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -12630,6 +12957,8 @@ export type Datasets_StarCluster_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -12647,6 +12976,7 @@ export type Datasets_StarCluster_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -12740,6 +13070,8 @@ export type Datasets_StarCluster_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -12757,6 +13089,7 @@ export type Datasets_StarCluster_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -12895,6 +13228,8 @@ export type Datasets_StarCluster_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -12912,6 +13247,7 @@ export type Datasets_StarCluster_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -13165,6 +13501,8 @@ export type Datasets_SupernovaGalaxyObservations_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -13182,6 +13520,7 @@ export type Datasets_SupernovaGalaxyObservations_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -13275,6 +13614,8 @@ export type Datasets_SupernovaGalaxyObservations_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -13292,6 +13633,7 @@ export type Datasets_SupernovaGalaxyObservations_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -13385,6 +13727,8 @@ export type Datasets_SupernovaGalaxyObservations_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -13402,6 +13746,7 @@ export type Datasets_SupernovaGalaxyObservations_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -13568,6 +13913,8 @@ export type Datasets_SupernovaGalaxyObservations_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -13585,6 +13932,7 @@ export type Datasets_SupernovaGalaxyObservations_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -13678,6 +14026,8 @@ export type Datasets_SupernovaGalaxyObservations_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -13695,6 +14045,7 @@ export type Datasets_SupernovaGalaxyObservations_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -13788,6 +14139,8 @@ export type Datasets_SupernovaGalaxyObservations_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -13805,6 +14158,7 @@ export type Datasets_SupernovaGalaxyObservations_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -13898,6 +14252,8 @@ export type Datasets_SupernovaGalaxyObservations_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -13915,6 +14271,7 @@ export type Datasets_SupernovaGalaxyObservations_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -14592,6 +14949,8 @@ export type HistogramDatasets_Dataset_BlockTypeDataArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -14609,6 +14968,7 @@ export type HistogramDatasets_Dataset_BlockTypeDataArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -14906,6 +15266,8 @@ export type HomepageContentBlocks_InvestigationGrid_BlockTypeInvestigationEntrie
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -14923,6 +15285,7 @@ export type HomepageContentBlocks_InvestigationGrid_BlockTypeInvestigationEntrie
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -15191,6 +15554,8 @@ export type Homepage_Homepage_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -15208,6 +15573,7 @@ export type Homepage_Homepage_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -15301,6 +15667,8 @@ export type Homepage_Homepage_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -15318,6 +15686,7 @@ export type Homepage_Homepage_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -15411,6 +15780,8 @@ export type Homepage_Homepage_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -15428,6 +15799,7 @@ export type Homepage_Homepage_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -15581,6 +15953,8 @@ export type Homepage_Homepage_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -15598,6 +15972,7 @@ export type Homepage_Homepage_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -15691,6 +16066,8 @@ export type Homepage_Homepage_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -15708,6 +16085,7 @@ export type Homepage_Homepage_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -15801,6 +16179,8 @@ export type Homepage_Homepage_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -15818,6 +16198,7 @@ export type Homepage_Homepage_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -15911,6 +16292,8 @@ export type Homepage_Homepage_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -15928,6 +16311,7 @@ export type Homepage_Homepage_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -16305,6 +16689,8 @@ export type Investigations_Default_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -16322,6 +16708,7 @@ export type Investigations_Default_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -16415,6 +16802,8 @@ export type Investigations_Default_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -16432,6 +16821,7 @@ export type Investigations_Default_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -16562,6 +16952,8 @@ export type Investigations_Default_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -16579,6 +16971,7 @@ export type Investigations_Default_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -16672,6 +17065,8 @@ export type Investigations_Default_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -16689,6 +17084,7 @@ export type Investigations_Default_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -16782,6 +17178,8 @@ export type Investigations_Default_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -16799,6 +17197,7 @@ export type Investigations_Default_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -16892,6 +17291,8 @@ export type Investigations_Default_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -16909,6 +17310,7 @@ export type Investigations_Default_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -17002,6 +17404,8 @@ export type Investigations_Default_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -17019,6 +17423,7 @@ export type Investigations_Default_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -17230,6 +17635,8 @@ export type Investigations_InvestigationParent_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -17247,6 +17654,7 @@ export type Investigations_InvestigationParent_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -17340,6 +17748,8 @@ export type Investigations_InvestigationParent_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -17357,6 +17767,7 @@ export type Investigations_InvestigationParent_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -17450,6 +17861,8 @@ export type Investigations_InvestigationParent_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -17467,6 +17880,7 @@ export type Investigations_InvestigationParent_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -17583,6 +17997,8 @@ export type Investigations_InvestigationParent_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -17600,6 +18016,7 @@ export type Investigations_InvestigationParent_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -17693,6 +18110,8 @@ export type Investigations_InvestigationParent_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -17710,6 +18129,7 @@ export type Investigations_InvestigationParent_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -17803,6 +18223,8 @@ export type Investigations_InvestigationParent_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -17820,6 +18242,7 @@ export type Investigations_InvestigationParent_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -17913,6 +18336,8 @@ export type Investigations_InvestigationParent_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -17930,6 +18355,7 @@ export type Investigations_InvestigationParent_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -18023,6 +18449,8 @@ export type Investigations_InvestigationParent_EntryRelatedAssessmentsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -18040,6 +18468,7 @@ export type Investigations_InvestigationParent_EntryRelatedAssessmentsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -18247,6 +18676,8 @@ export type Investigations_InvestigationSectionBreakChild_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -18264,6 +18695,7 @@ export type Investigations_InvestigationSectionBreakChild_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -18357,6 +18789,8 @@ export type Investigations_InvestigationSectionBreakChild_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -18374,6 +18808,7 @@ export type Investigations_InvestigationSectionBreakChild_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -18467,6 +18902,8 @@ export type Investigations_InvestigationSectionBreakChild_EntryDescendantsArgs =
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -18484,6 +18921,7 @@ export type Investigations_InvestigationSectionBreakChild_EntryDescendantsArgs =
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -18577,6 +19015,8 @@ export type Investigations_InvestigationSectionBreakChild_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -18594,6 +19034,7 @@ export type Investigations_InvestigationSectionBreakChild_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -18687,6 +19128,8 @@ export type Investigations_InvestigationSectionBreakChild_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -18704,6 +19147,7 @@ export type Investigations_InvestigationSectionBreakChild_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -18797,6 +19241,8 @@ export type Investigations_InvestigationSectionBreakChild_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -18814,6 +19260,7 @@ export type Investigations_InvestigationSectionBreakChild_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -18907,6 +19354,8 @@ export type Investigations_InvestigationSectionBreakChild_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -18924,6 +19373,7 @@ export type Investigations_InvestigationSectionBreakChild_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -19700,6 +20150,8 @@ export type OrbitalDatasets_Orbital_BlockTypeOrbitalSimDataArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -19717,6 +20169,7 @@ export type OrbitalDatasets_Orbital_BlockTypeOrbitalSimDataArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -19933,6 +20386,8 @@ export type Pages_InvestigationLandingPage_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -19950,6 +20405,7 @@ export type Pages_InvestigationLandingPage_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -20043,6 +20499,8 @@ export type Pages_InvestigationLandingPage_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -20060,6 +20518,7 @@ export type Pages_InvestigationLandingPage_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -20190,6 +20649,8 @@ export type Pages_InvestigationLandingPage_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -20207,6 +20668,7 @@ export type Pages_InvestigationLandingPage_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -20381,6 +20843,8 @@ export type Pages_InvestigationLandingPage_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -20398,6 +20862,7 @@ export type Pages_InvestigationLandingPage_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -20491,6 +20956,8 @@ export type Pages_InvestigationLandingPage_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -20508,6 +20975,7 @@ export type Pages_InvestigationLandingPage_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -20601,6 +21069,8 @@ export type Pages_InvestigationLandingPage_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -20618,6 +21088,7 @@ export type Pages_InvestigationLandingPage_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -20711,6 +21182,8 @@ export type Pages_InvestigationLandingPage_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -20728,6 +21201,7 @@ export type Pages_InvestigationLandingPage_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -20937,6 +21411,8 @@ export type Pages_Pages_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -20954,6 +21430,7 @@ export type Pages_Pages_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -21047,6 +21524,8 @@ export type Pages_Pages_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -21064,6 +21543,7 @@ export type Pages_Pages_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -21194,6 +21674,8 @@ export type Pages_Pages_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -21211,6 +21693,7 @@ export type Pages_Pages_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -21304,6 +21787,8 @@ export type Pages_Pages_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -21321,6 +21806,7 @@ export type Pages_Pages_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -21414,6 +21900,8 @@ export type Pages_Pages_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -21431,6 +21919,7 @@ export type Pages_Pages_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -21529,6 +22018,8 @@ export type Pages_Pages_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -21546,6 +22037,7 @@ export type Pages_Pages_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -21639,6 +22131,8 @@ export type Pages_Pages_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -21656,6 +22150,7 @@ export type Pages_Pages_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -21865,6 +22360,8 @@ export type Pages_RedirectPage_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -21882,6 +22379,7 @@ export type Pages_RedirectPage_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -21975,6 +22473,8 @@ export type Pages_RedirectPage_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -21992,6 +22492,7 @@ export type Pages_RedirectPage_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -22085,6 +22586,8 @@ export type Pages_RedirectPage_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -22102,6 +22605,7 @@ export type Pages_RedirectPage_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -22195,6 +22699,8 @@ export type Pages_RedirectPage_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -22212,6 +22718,7 @@ export type Pages_RedirectPage_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -22305,6 +22812,8 @@ export type Pages_RedirectPage_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -22322,6 +22831,7 @@ export type Pages_RedirectPage_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -22415,6 +22925,8 @@ export type Pages_RedirectPage_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -22432,6 +22944,7 @@ export type Pages_RedirectPage_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -22525,6 +23038,8 @@ export type Pages_RedirectPage_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -22542,6 +23057,7 @@ export type Pages_RedirectPage_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -22562,6 +23078,68 @@ export type Pages_RedirectPage_EntryPrevArgs = {
   xAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   yAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   yAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+};
+
+export type PlottableGalaxies_MatrixField = PlottableGalaxies_Galaxy_BlockType;
+
+export type PlottableGalaxies_Galaxy_BlockType = ElementInterface & MatrixBlockInterface & {
+  __typename?: 'plottableGalaxies_galaxy_BlockType';
+  /** Return a number of related elements for a field. */
+  _count?: Maybe<Scalars['Int']['output']>;
+  /** Whether the element is archived. */
+  archived?: Maybe<Scalars['Boolean']['output']>;
+  color?: Maybe<Scalars['String']['output']>;
+  /** The date the element was created. */
+  dateCreated?: Maybe<Scalars['DateTime']['output']>;
+  /** The date the element was last updated. */
+  dateUpdated?: Maybe<Scalars['DateTime']['output']>;
+  /** Whether the element is enabled. */
+  enabled?: Maybe<Scalars['Boolean']['output']>;
+  /** The ID of the field that owns the matrix block. */
+  fieldId: Scalars['Int']['output'];
+  galaxyTitle?: Maybe<Scalars['String']['output']>;
+  /** The ID of the entity */
+  id?: Maybe<Scalars['ID']['output']>;
+  /** The language of the site element is associated with. */
+  language?: Maybe<Scalars['String']['output']>;
+  /** The ID of the primary owner of the Matrix block. */
+  primaryOwnerId: Scalars['Int']['output'];
+  /** The element’s search score, if the `search` parameter was used when querying for the element. */
+  searchScore?: Maybe<Scalars['Int']['output']>;
+  /** The handle of the site the element is associated with. */
+  siteHandle?: Maybe<Scalars['String']['output']>;
+  /** The ID of the site the element is associated with. */
+  siteId?: Maybe<Scalars['Int']['output']>;
+  /** The unique identifier for an element-site relation. */
+  siteSettingsId?: Maybe<Scalars['ID']['output']>;
+  /** The element’s slug. */
+  slug?: Maybe<Scalars['String']['output']>;
+  /** The sort order of the matrix block within the owner element field. */
+  sortOrder?: Maybe<Scalars['Int']['output']>;
+  /** The element’s status. */
+  status?: Maybe<Scalars['String']['output']>;
+  /** The element’s title. */
+  title?: Maybe<Scalars['String']['output']>;
+  /** Whether the element has been soft-deleted. */
+  trashed?: Maybe<Scalars['Boolean']['output']>;
+  /** The handle of the matrix block’s type. */
+  typeHandle: Scalars['String']['output'];
+  /** The ID of the matrix block’s type. */
+  typeId: Scalars['Int']['output'];
+  /** The UID of the entity */
+  uid?: Maybe<Scalars['String']['output']>;
+  /** The element’s URI. */
+  uri?: Maybe<Scalars['String']['output']>;
+};
+
+
+export type PlottableGalaxies_Galaxy_BlockType_CountArgs = {
+  field: Scalars['String']['input'];
+};
+
+
+export type PlottableGalaxies_Galaxy_BlockTypeColorArgs = {
+  label?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 export type QuestionTable_BlockType = ElementInterface & SuperTableBlockInterface & {
@@ -22654,7 +23232,7 @@ export type QuestionTable_BlockTypeTableCellArgs = {
 
 export type QuestionTable_SuperTableField = QuestionTable_BlockType;
 
-export type QuestionWidgetsBlock_NeoField = QuestionWidgetsBlock_ColorFilterToolBlock_BlockType | QuestionWidgetsBlock_HubblePlotBlock_BlockType | QuestionWidgetsBlock_IsochronePlot_BlockType | QuestionWidgetsBlock_LightCurveBlock_BlockType | QuestionWidgetsBlock_OrbitalSimBlock_BlockType | QuestionWidgetsBlock_SourceSelectorBlock_BlockType;
+export type QuestionWidgetsBlock_NeoField = QuestionWidgetsBlock_ColorFilterToolBlock_BlockType | QuestionWidgetsBlock_HubblePlotBlock_BlockType | QuestionWidgetsBlock_HubblePlotFillIn_BlockType | QuestionWidgetsBlock_IsochronePlot_BlockType | QuestionWidgetsBlock_LightCurveBlock_BlockType | QuestionWidgetsBlock_OrbitalSimBlock_BlockType | QuestionWidgetsBlock_SourceSelectorBlock_BlockType;
 
 export type QuestionWidgetsBlock_ColorFilterToolBlock_BlockType = ElementInterface & NeoBlockInterface & {
   __typename?: 'questionWidgetsBlock_colorFilterToolBlock_BlockType';
@@ -22783,6 +23361,8 @@ export type QuestionWidgetsBlock_ColorFilterToolBlock_BlockTypeColorFilterToolAr
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -22800,6 +23380,7 @@ export type QuestionWidgetsBlock_ColorFilterToolBlock_BlockTypeColorFilterToolAr
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -22949,6 +23530,8 @@ export type QuestionWidgetsBlock_HubblePlotBlock_BlockTypeHubblePlotToolArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -22966,6 +23549,176 @@ export type QuestionWidgetsBlock_HubblePlotBlock_BlockTypeHubblePlotToolArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
+  site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  structureId?: InputMaybe<Scalars['Int']['input']>;
+  text?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  trendLineDirection?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  trendLineLabel?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  type?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  widgetInstructions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  withStructure?: InputMaybe<Scalars['Boolean']['input']>;
+  xAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  xAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+};
+
+export type QuestionWidgetsBlock_HubblePlotFillIn_BlockType = ElementInterface & NeoBlockInterface & {
+  __typename?: 'questionWidgetsBlock_hubblePlotFillIn_BlockType';
+  /** Return a number of related elements for a field. */
+  _count?: Maybe<Scalars['Int']['output']>;
+  /** Whether the element is archived. */
+  archived?: Maybe<Scalars['Boolean']['output']>;
+  /** The date the element was created. */
+  dateCreated?: Maybe<Scalars['DateTime']['output']>;
+  /** The date the element was last updated. */
+  dateUpdated?: Maybe<Scalars['DateTime']['output']>;
+  /** Whether the element is enabled. */
+  enabled?: Maybe<Scalars['Boolean']['output']>;
+  /** The ID of the field that owns the Neo block. */
+  fieldId?: Maybe<Scalars['Int']['output']>;
+  hubblePlotterTool: Array<Maybe<EntryInterface>>;
+  /** The ID of the entity */
+  id?: Maybe<Scalars['ID']['output']>;
+  /** The language of the site element is associated with. */
+  language?: Maybe<Scalars['String']['output']>;
+  /** The Neo block’s level. */
+  level?: Maybe<Scalars['Int']['output']>;
+  /** The ID of the primary owner of the Neo block. */
+  primaryOwnerId?: Maybe<Scalars['Int']['output']>;
+  /** The element’s search score, if the `search` parameter was used when querying for the element. */
+  searchScore?: Maybe<Scalars['Int']['output']>;
+  /** The handle of the site the element is associated with. */
+  siteHandle?: Maybe<Scalars['String']['output']>;
+  /** The ID of the site the element is associated with. */
+  siteId?: Maybe<Scalars['Int']['output']>;
+  /** The unique identifier for an element-site relation. */
+  siteSettingsId?: Maybe<Scalars['ID']['output']>;
+  /** The element’s slug. */
+  slug?: Maybe<Scalars['String']['output']>;
+  /** The sort order of the Neo block within the owner element field. */
+  sortOrder?: Maybe<Scalars['Int']['output']>;
+  /** The element’s status. */
+  status?: Maybe<Scalars['String']['output']>;
+  /** The element’s title. */
+  title?: Maybe<Scalars['String']['output']>;
+  /** Whether the element has been soft-deleted. */
+  trashed?: Maybe<Scalars['Boolean']['output']>;
+  /** The handle of the Neo block’s type. */
+  typeHandle?: Maybe<Scalars['String']['output']>;
+  /** The ID of the Neo block’s type. */
+  typeId?: Maybe<Scalars['Int']['output']>;
+  /** The UID of the entity */
+  uid?: Maybe<Scalars['String']['output']>;
+  /** The element’s URI. */
+  uri?: Maybe<Scalars['String']['output']>;
+};
+
+
+export type QuestionWidgetsBlock_HubblePlotFillIn_BlockType_CountArgs = {
+  field: Scalars['String']['input'];
+};
+
+
+export type QuestionWidgetsBlock_HubblePlotFillIn_BlockTypeHubblePlotterToolArgs = {
+  addTimeControls?: InputMaybe<Scalars['Boolean']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  allowOrbitRotation?: InputMaybe<Scalars['Boolean']['input']>;
+  ancestorDist?: InputMaybe<Scalars['Int']['input']>;
+  ancestorOf?: InputMaybe<Scalars['Int']['input']>;
+  answerType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorGroup?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  authorGroupId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  containsSwappableOrbits?: InputMaybe<Scalars['Boolean']['input']>;
+  dataset?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dec?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  defaultZoom?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  descendantDist?: InputMaybe<Scalars['Int']['input']>;
+  descendantOf?: InputMaybe<Scalars['Int']['input']>;
+  description?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  displayName?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  distance?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  editable?: InputMaybe<Scalars['Boolean']['input']>;
+  enableZoom?: InputMaybe<Scalars['Boolean']['input']>;
+  equation?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  expiryDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  featuredImage?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filter?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterColorOptions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterToolActions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  galacticLatitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  galacticLongitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hasDescendants?: InputMaybe<Scalars['Boolean']['input']>;
+  hasMovingSource?: InputMaybe<Scalars['Boolean']['input']>;
+  hasSavePoint?: InputMaybe<Scalars['Boolean']['input']>;
+  header?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hideTitle?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  image?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  imageAlbum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  includeScatterPlot?: InputMaybe<Scalars['Boolean']['input']>;
+  investigationEntries?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  isEditable?: InputMaybe<Scalars['Boolean']['input']>;
+  isVisible?: InputMaybe<Scalars['Boolean']['input']>;
+  json?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  leaves?: InputMaybe<Scalars['Boolean']['input']>;
+  level?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  linkTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  maximum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  minimum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mixedLink?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mjd?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  nextSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  pageType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  plotPoints?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  positionedAfter?: InputMaybe<Scalars['Int']['input']>;
+  positionedBefore?: InputMaybe<Scalars['Int']['input']>;
+  postDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  precision?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  prevSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAssets?: InputMaybe<Array<InputMaybe<AssetCriteriaInput>>>;
+  relatedToCategories?: InputMaybe<Array<InputMaybe<CategoryCriteriaInput>>>;
+  relatedToEntries?: InputMaybe<Array<InputMaybe<EntryCriteriaInput>>>;
+  relatedToTags?: InputMaybe<Array<InputMaybe<TagCriteriaInput>>>;
+  relatedToUsers?: InputMaybe<Array<InputMaybe<UserCriteriaInput>>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  searchTermOptions?: InputMaybe<SearchTermOptions>;
+  section?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sectionId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  showDetailsOnSelect?: InputMaybe<Scalars['Boolean']['input']>;
+  showDetailsTable?: InputMaybe<Scalars['Boolean']['input']>;
+  showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
+  showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
+  showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -23116,6 +23869,8 @@ export type QuestionWidgetsBlock_IsochronePlot_BlockTypeDatasetArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -23133,6 +23888,7 @@ export type QuestionWidgetsBlock_IsochronePlot_BlockTypeDatasetArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -23282,6 +24038,8 @@ export type QuestionWidgetsBlock_LightCurveBlock_BlockTypeLightCurveToolArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -23299,6 +24057,7 @@ export type QuestionWidgetsBlock_LightCurveBlock_BlockTypeLightCurveToolArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -23448,6 +24207,8 @@ export type QuestionWidgetsBlock_OrbitalSimBlock_BlockTypeOrbitalSimToolArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -23465,6 +24226,7 @@ export type QuestionWidgetsBlock_OrbitalSimBlock_BlockTypeOrbitalSimToolArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -23614,6 +24376,8 @@ export type QuestionWidgetsBlock_SourceSelectorBlock_BlockTypeSourceSelectorArgs
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -23631,6 +24395,7 @@ export type QuestionWidgetsBlock_SourceSelectorBlock_BlockTypeSourceSelectorArgs
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -23722,6 +24487,7 @@ export type Questions_Default_Entry = ElementInterface & EntryInterface & {
   questionTable: Array<Maybe<QuestionTable_SuperTableField>>;
   questionText?: Maybe<Scalars['String']['output']>;
   questionWidgetsBlock?: Maybe<Array<Maybe<QuestionWidgetsBlock_NeoField>>>;
+  referencedQuestionEntry: Array<Maybe<EntryInterface>>;
   /** The revision ID (from the `revisions` table). */
   revisionId?: Maybe<Scalars['Int']['output']>;
   /** The revision notes (from the `revisions` table). */
@@ -23774,6 +24540,7 @@ export type Questions_Default_Entry = ElementInterface & EntryInterface & {
   /** The element’s full URL */
   url?: Maybe<Scalars['String']['output']>;
   validation: Array<Maybe<Validation_MatrixField>>;
+  widgetDataTable: Array<Maybe<WidgetDataTable_SuperTableField>>;
   widgetInstructions?: Maybe<Scalars['String']['output']>;
 };
 
@@ -23853,6 +24620,8 @@ export type Questions_Default_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -23870,6 +24639,7 @@ export type Questions_Default_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -24004,6 +24774,8 @@ export type Questions_Default_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -24021,6 +24793,7 @@ export type Questions_Default_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -24114,6 +24887,8 @@ export type Questions_Default_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -24131,6 +24906,7 @@ export type Questions_Default_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -24229,6 +25005,8 @@ export type Questions_Default_EntryInvestigationEntriesArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -24246,6 +25024,7 @@ export type Questions_Default_EntryInvestigationEntriesArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -24339,6 +25118,8 @@ export type Questions_Default_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -24356,6 +25137,7 @@ export type Questions_Default_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -24486,6 +25268,8 @@ export type Questions_Default_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -24503,6 +25287,7 @@ export type Questions_Default_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -24596,6 +25381,8 @@ export type Questions_Default_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -24613,6 +25400,7 @@ export type Questions_Default_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -24706,6 +25494,8 @@ export type Questions_Default_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -24723,6 +25513,7 @@ export type Questions_Default_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -24818,6 +25609,119 @@ export type Questions_Default_EntryQuestionWidgetsBlockArgs = {
 };
 
 
+export type Questions_Default_EntryReferencedQuestionEntryArgs = {
+  addTimeControls?: InputMaybe<Scalars['Boolean']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  allowOrbitRotation?: InputMaybe<Scalars['Boolean']['input']>;
+  ancestorDist?: InputMaybe<Scalars['Int']['input']>;
+  ancestorOf?: InputMaybe<Scalars['Int']['input']>;
+  answerType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorGroup?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  authorGroupId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  containsSwappableOrbits?: InputMaybe<Scalars['Boolean']['input']>;
+  dataset?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dec?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  defaultZoom?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  descendantDist?: InputMaybe<Scalars['Int']['input']>;
+  descendantOf?: InputMaybe<Scalars['Int']['input']>;
+  description?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  displayName?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  distance?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  editable?: InputMaybe<Scalars['Boolean']['input']>;
+  enableZoom?: InputMaybe<Scalars['Boolean']['input']>;
+  equation?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  expiryDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  featuredImage?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filter?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterColorOptions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterToolActions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  galacticLatitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  galacticLongitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hasDescendants?: InputMaybe<Scalars['Boolean']['input']>;
+  hasMovingSource?: InputMaybe<Scalars['Boolean']['input']>;
+  hasSavePoint?: InputMaybe<Scalars['Boolean']['input']>;
+  header?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hideTitle?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  image?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  imageAlbum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  includeScatterPlot?: InputMaybe<Scalars['Boolean']['input']>;
+  investigationEntries?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  isEditable?: InputMaybe<Scalars['Boolean']['input']>;
+  isVisible?: InputMaybe<Scalars['Boolean']['input']>;
+  json?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  leaves?: InputMaybe<Scalars['Boolean']['input']>;
+  level?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  linkTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  maximum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  minimum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mixedLink?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mjd?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  nextSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  pageType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  plotPoints?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  positionedAfter?: InputMaybe<Scalars['Int']['input']>;
+  positionedBefore?: InputMaybe<Scalars['Int']['input']>;
+  postDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  precision?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  prevSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAssets?: InputMaybe<Array<InputMaybe<AssetCriteriaInput>>>;
+  relatedToCategories?: InputMaybe<Array<InputMaybe<CategoryCriteriaInput>>>;
+  relatedToEntries?: InputMaybe<Array<InputMaybe<EntryCriteriaInput>>>;
+  relatedToTags?: InputMaybe<Array<InputMaybe<TagCriteriaInput>>>;
+  relatedToUsers?: InputMaybe<Array<InputMaybe<UserCriteriaInput>>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  searchTermOptions?: InputMaybe<SearchTermOptions>;
+  section?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sectionId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  showDetailsOnSelect?: InputMaybe<Scalars['Boolean']['input']>;
+  showDetailsTable?: InputMaybe<Scalars['Boolean']['input']>;
+  showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
+  showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
+  showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
+  site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  structureId?: InputMaybe<Scalars['Int']['input']>;
+  text?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  trendLineDirection?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  trendLineLabel?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  type?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  widgetInstructions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  withStructure?: InputMaybe<Scalars['Boolean']['input']>;
+  xAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  xAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+};
+
+
 export type Questions_Default_EntryTableHeaderArgs = {
   dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
@@ -24882,6 +25786,41 @@ export type Questions_Default_EntryValidationArgs = {
   slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   type?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type Questions_Default_EntryWidgetDataTableArgs = {
+  dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  fieldId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  primaryOwnerId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAssets?: InputMaybe<Array<InputMaybe<AssetCriteriaInput>>>;
+  relatedToCategories?: InputMaybe<Array<InputMaybe<CategoryCriteriaInput>>>;
+  relatedToEntries?: InputMaybe<Array<InputMaybe<EntryCriteriaInput>>>;
+  relatedToTags?: InputMaybe<Array<InputMaybe<TagCriteriaInput>>>;
+  relatedToUsers?: InputMaybe<Array<InputMaybe<UserCriteriaInput>>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  searchTermOptions?: InputMaybe<SearchTermOptions>;
+  site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   unique?: InputMaybe<Scalars['Boolean']['input']>;
@@ -25017,6 +25956,8 @@ export type ReferenceContentBlocks_CameraFilterTool_BlockTypeColorFilterToolArgs
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -25034,6 +25975,7 @@ export type ReferenceContentBlocks_CameraFilterTool_BlockTypeColorFilterToolArgs
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -25596,6 +26538,8 @@ export type ReferenceContent_Default_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -25613,6 +26557,7 @@ export type ReferenceContent_Default_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -25706,6 +26651,8 @@ export type ReferenceContent_Default_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -25723,6 +26670,7 @@ export type ReferenceContent_Default_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -25816,6 +26764,8 @@ export type ReferenceContent_Default_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -25833,6 +26783,7 @@ export type ReferenceContent_Default_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -25926,6 +26877,8 @@ export type ReferenceContent_Default_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -25943,6 +26896,7 @@ export type ReferenceContent_Default_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -26036,6 +26990,8 @@ export type ReferenceContent_Default_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -26053,6 +27009,7 @@ export type ReferenceContent_Default_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -26146,6 +27103,8 @@ export type ReferenceContent_Default_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -26163,6 +27122,7 @@ export type ReferenceContent_Default_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -26256,6 +27216,8 @@ export type ReferenceContent_Default_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -26273,6 +27235,7 @@ export type ReferenceContent_Default_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -27191,6 +28154,8 @@ export type TableCell_PreviousQuestion_BlockTypeQuestionArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -27208,6 +28173,7 @@ export type TableCell_PreviousQuestion_BlockTypeQuestionArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -27652,6 +28618,8 @@ export type TableRow_PreviousQuestion_BlockTypeQuestionArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -27669,6 +28637,175 @@ export type TableRow_PreviousQuestion_BlockTypeQuestionArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
+  site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  structureId?: InputMaybe<Scalars['Int']['input']>;
+  text?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  trendLineDirection?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  trendLineLabel?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  type?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  widgetInstructions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  withStructure?: InputMaybe<Scalars['Boolean']['input']>;
+  xAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  xAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+};
+
+export type TableRow_QuestionCell_BlockType = ElementInterface & MatrixBlockInterface & {
+  __typename?: 'tableRow_questionCell_BlockType';
+  /** Return a number of related elements for a field. */
+  _count?: Maybe<Scalars['Int']['output']>;
+  /** Whether the element is archived. */
+  archived?: Maybe<Scalars['Boolean']['output']>;
+  dataKey?: Maybe<Scalars['String']['output']>;
+  /** The date the element was created. */
+  dateCreated?: Maybe<Scalars['DateTime']['output']>;
+  /** The date the element was last updated. */
+  dateUpdated?: Maybe<Scalars['DateTime']['output']>;
+  /** Whether the element is enabled. */
+  enabled?: Maybe<Scalars['Boolean']['output']>;
+  /** The ID of the field that owns the matrix block. */
+  fieldId: Scalars['Int']['output'];
+  /** The ID of the entity */
+  id?: Maybe<Scalars['ID']['output']>;
+  /** The language of the site element is associated with. */
+  language?: Maybe<Scalars['String']['output']>;
+  previousQuestion: Array<Maybe<EntryInterface>>;
+  /** The ID of the primary owner of the Matrix block. */
+  primaryOwnerId: Scalars['Int']['output'];
+  /** The element’s search score, if the `search` parameter was used when querying for the element. */
+  searchScore?: Maybe<Scalars['Int']['output']>;
+  /** The handle of the site the element is associated with. */
+  siteHandle?: Maybe<Scalars['String']['output']>;
+  /** The ID of the site the element is associated with. */
+  siteId?: Maybe<Scalars['Int']['output']>;
+  /** The unique identifier for an element-site relation. */
+  siteSettingsId?: Maybe<Scalars['ID']['output']>;
+  /** The element’s slug. */
+  slug?: Maybe<Scalars['String']['output']>;
+  /** The sort order of the matrix block within the owner element field. */
+  sortOrder?: Maybe<Scalars['Int']['output']>;
+  /** The element’s status. */
+  status?: Maybe<Scalars['String']['output']>;
+  /** The element’s title. */
+  title?: Maybe<Scalars['String']['output']>;
+  /** Whether the element has been soft-deleted. */
+  trashed?: Maybe<Scalars['Boolean']['output']>;
+  /** The handle of the matrix block’s type. */
+  typeHandle: Scalars['String']['output'];
+  /** The ID of the matrix block’s type. */
+  typeId: Scalars['Int']['output'];
+  /** The UID of the entity */
+  uid?: Maybe<Scalars['String']['output']>;
+  /** The element’s URI. */
+  uri?: Maybe<Scalars['String']['output']>;
+};
+
+
+export type TableRow_QuestionCell_BlockType_CountArgs = {
+  field: Scalars['String']['input'];
+};
+
+
+export type TableRow_QuestionCell_BlockTypePreviousQuestionArgs = {
+  addTimeControls?: InputMaybe<Scalars['Boolean']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  allowOrbitRotation?: InputMaybe<Scalars['Boolean']['input']>;
+  ancestorDist?: InputMaybe<Scalars['Int']['input']>;
+  ancestorOf?: InputMaybe<Scalars['Int']['input']>;
+  answerType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorGroup?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  authorGroupId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  containsSwappableOrbits?: InputMaybe<Scalars['Boolean']['input']>;
+  dataset?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dec?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  defaultZoom?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  descendantDist?: InputMaybe<Scalars['Int']['input']>;
+  descendantOf?: InputMaybe<Scalars['Int']['input']>;
+  description?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  displayName?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  distance?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  editable?: InputMaybe<Scalars['Boolean']['input']>;
+  enableZoom?: InputMaybe<Scalars['Boolean']['input']>;
+  equation?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  expiryDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  featuredImage?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filter?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterColorOptions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterToolActions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  galacticLatitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  galacticLongitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hasDescendants?: InputMaybe<Scalars['Boolean']['input']>;
+  hasMovingSource?: InputMaybe<Scalars['Boolean']['input']>;
+  hasSavePoint?: InputMaybe<Scalars['Boolean']['input']>;
+  header?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hideTitle?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  image?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  imageAlbum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  includeScatterPlot?: InputMaybe<Scalars['Boolean']['input']>;
+  investigationEntries?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  isEditable?: InputMaybe<Scalars['Boolean']['input']>;
+  isVisible?: InputMaybe<Scalars['Boolean']['input']>;
+  json?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  leaves?: InputMaybe<Scalars['Boolean']['input']>;
+  level?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  linkTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  maximum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  minimum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mixedLink?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mjd?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  nextSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  pageType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  plotPoints?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  positionedAfter?: InputMaybe<Scalars['Int']['input']>;
+  positionedBefore?: InputMaybe<Scalars['Int']['input']>;
+  postDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  precision?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  prevSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAssets?: InputMaybe<Array<InputMaybe<AssetCriteriaInput>>>;
+  relatedToCategories?: InputMaybe<Array<InputMaybe<CategoryCriteriaInput>>>;
+  relatedToEntries?: InputMaybe<Array<InputMaybe<EntryCriteriaInput>>>;
+  relatedToTags?: InputMaybe<Array<InputMaybe<TagCriteriaInput>>>;
+  relatedToUsers?: InputMaybe<Array<InputMaybe<UserCriteriaInput>>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  searchTermOptions?: InputMaybe<SearchTermOptions>;
+  section?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sectionId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  showDetailsOnSelect?: InputMaybe<Scalars['Boolean']['input']>;
+  showDetailsTable?: InputMaybe<Scalars['Boolean']['input']>;
+  showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
+  showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
+  showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -27799,6 +28936,228 @@ export type TableRow_TableCell_BlockType = ElementInterface & MatrixBlockInterfa
 
 export type TableRow_TableCell_BlockType_CountArgs = {
   field: Scalars['String']['input'];
+};
+
+export type TableRow_TextCell_BlockType = ElementInterface & MatrixBlockInterface & {
+  __typename?: 'tableRow_textCell_BlockType';
+  /** Return a number of related elements for a field. */
+  _count?: Maybe<Scalars['Int']['output']>;
+  /** Whether the element is archived. */
+  archived?: Maybe<Scalars['Boolean']['output']>;
+  /** The date the element was created. */
+  dateCreated?: Maybe<Scalars['DateTime']['output']>;
+  /** The date the element was last updated. */
+  dateUpdated?: Maybe<Scalars['DateTime']['output']>;
+  /** Whether the element is enabled. */
+  enabled?: Maybe<Scalars['Boolean']['output']>;
+  /** The ID of the field that owns the matrix block. */
+  fieldId: Scalars['Int']['output'];
+  /** The ID of the entity */
+  id?: Maybe<Scalars['ID']['output']>;
+  /** The language of the site element is associated with. */
+  language?: Maybe<Scalars['String']['output']>;
+  /** The ID of the primary owner of the Matrix block. */
+  primaryOwnerId: Scalars['Int']['output'];
+  /** The element’s search score, if the `search` parameter was used when querying for the element. */
+  searchScore?: Maybe<Scalars['Int']['output']>;
+  /** The handle of the site the element is associated with. */
+  siteHandle?: Maybe<Scalars['String']['output']>;
+  /** The ID of the site the element is associated with. */
+  siteId?: Maybe<Scalars['Int']['output']>;
+  /** The unique identifier for an element-site relation. */
+  siteSettingsId?: Maybe<Scalars['ID']['output']>;
+  /** The element’s slug. */
+  slug?: Maybe<Scalars['String']['output']>;
+  /** The sort order of the matrix block within the owner element field. */
+  sortOrder?: Maybe<Scalars['Int']['output']>;
+  /** The element’s status. */
+  status?: Maybe<Scalars['String']['output']>;
+  text?: Maybe<Scalars['String']['output']>;
+  /** The element’s title. */
+  title?: Maybe<Scalars['String']['output']>;
+  /** Whether the element has been soft-deleted. */
+  trashed?: Maybe<Scalars['Boolean']['output']>;
+  /** The handle of the matrix block’s type. */
+  typeHandle: Scalars['String']['output'];
+  /** The ID of the matrix block’s type. */
+  typeId: Scalars['Int']['output'];
+  /** The UID of the entity */
+  uid?: Maybe<Scalars['String']['output']>;
+  /** The element’s URI. */
+  uri?: Maybe<Scalars['String']['output']>;
+};
+
+
+export type TableRow_TextCell_BlockType_CountArgs = {
+  field: Scalars['String']['input'];
+};
+
+export type TableRow_WidgetDataCell_BlockType = ElementInterface & MatrixBlockInterface & {
+  __typename?: 'tableRow_widgetDataCell_BlockType';
+  /** Return a number of related elements for a field. */
+  _count?: Maybe<Scalars['Int']['output']>;
+  /** Whether the element is archived. */
+  archived?: Maybe<Scalars['Boolean']['output']>;
+  dataKey?: Maybe<Scalars['String']['output']>;
+  /** The date the element was created. */
+  dateCreated?: Maybe<Scalars['DateTime']['output']>;
+  /** The date the element was last updated. */
+  dateUpdated?: Maybe<Scalars['DateTime']['output']>;
+  /** Whether the element is enabled. */
+  enabled?: Maybe<Scalars['Boolean']['output']>;
+  /** The ID of the field that owns the matrix block. */
+  fieldId: Scalars['Int']['output'];
+  /** The ID of the entity */
+  id?: Maybe<Scalars['ID']['output']>;
+  /** The language of the site element is associated with. */
+  language?: Maybe<Scalars['String']['output']>;
+  /** The ID of the primary owner of the Matrix block. */
+  primaryOwnerId: Scalars['Int']['output'];
+  /** The element’s search score, if the `search` parameter was used when querying for the element. */
+  searchScore?: Maybe<Scalars['Int']['output']>;
+  /** The handle of the site the element is associated with. */
+  siteHandle?: Maybe<Scalars['String']['output']>;
+  /** The ID of the site the element is associated with. */
+  siteId?: Maybe<Scalars['Int']['output']>;
+  /** The unique identifier for an element-site relation. */
+  siteSettingsId?: Maybe<Scalars['ID']['output']>;
+  /** The element’s slug. */
+  slug?: Maybe<Scalars['String']['output']>;
+  /** The sort order of the matrix block within the owner element field. */
+  sortOrder?: Maybe<Scalars['Int']['output']>;
+  /** The element’s status. */
+  status?: Maybe<Scalars['String']['output']>;
+  /** The element’s title. */
+  title?: Maybe<Scalars['String']['output']>;
+  /** Whether the element has been soft-deleted. */
+  trashed?: Maybe<Scalars['Boolean']['output']>;
+  /** The handle of the matrix block’s type. */
+  typeHandle: Scalars['String']['output'];
+  /** The ID of the matrix block’s type. */
+  typeId: Scalars['Int']['output'];
+  /** The UID of the entity */
+  uid?: Maybe<Scalars['String']['output']>;
+  /** The element’s URI. */
+  uri?: Maybe<Scalars['String']['output']>;
+  widget: Array<Maybe<EntryInterface>>;
+};
+
+
+export type TableRow_WidgetDataCell_BlockType_CountArgs = {
+  field: Scalars['String']['input'];
+};
+
+
+export type TableRow_WidgetDataCell_BlockTypeWidgetArgs = {
+  addTimeControls?: InputMaybe<Scalars['Boolean']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  allowOrbitRotation?: InputMaybe<Scalars['Boolean']['input']>;
+  ancestorDist?: InputMaybe<Scalars['Int']['input']>;
+  ancestorOf?: InputMaybe<Scalars['Int']['input']>;
+  answerType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorGroup?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  authorGroupId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  containsSwappableOrbits?: InputMaybe<Scalars['Boolean']['input']>;
+  dataset?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dec?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  defaultZoom?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  descendantDist?: InputMaybe<Scalars['Int']['input']>;
+  descendantOf?: InputMaybe<Scalars['Int']['input']>;
+  description?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  displayName?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  distance?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  editable?: InputMaybe<Scalars['Boolean']['input']>;
+  enableZoom?: InputMaybe<Scalars['Boolean']['input']>;
+  equation?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  expiryDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  featuredImage?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filter?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterColorOptions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterToolActions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  galacticLatitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  galacticLongitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hasDescendants?: InputMaybe<Scalars['Boolean']['input']>;
+  hasMovingSource?: InputMaybe<Scalars['Boolean']['input']>;
+  hasSavePoint?: InputMaybe<Scalars['Boolean']['input']>;
+  header?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hideTitle?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  image?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  imageAlbum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  includeScatterPlot?: InputMaybe<Scalars['Boolean']['input']>;
+  investigationEntries?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  isEditable?: InputMaybe<Scalars['Boolean']['input']>;
+  isVisible?: InputMaybe<Scalars['Boolean']['input']>;
+  json?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  leaves?: InputMaybe<Scalars['Boolean']['input']>;
+  level?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  linkTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  maximum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  minimum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mixedLink?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mjd?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  nextSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  pageType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  plotPoints?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  positionedAfter?: InputMaybe<Scalars['Int']['input']>;
+  positionedBefore?: InputMaybe<Scalars['Int']['input']>;
+  postDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  precision?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  prevSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAssets?: InputMaybe<Array<InputMaybe<AssetCriteriaInput>>>;
+  relatedToCategories?: InputMaybe<Array<InputMaybe<CategoryCriteriaInput>>>;
+  relatedToEntries?: InputMaybe<Array<InputMaybe<EntryCriteriaInput>>>;
+  relatedToTags?: InputMaybe<Array<InputMaybe<TagCriteriaInput>>>;
+  relatedToUsers?: InputMaybe<Array<InputMaybe<UserCriteriaInput>>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  searchTermOptions?: InputMaybe<SearchTermOptions>;
+  section?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sectionId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  showDetailsOnSelect?: InputMaybe<Scalars['Boolean']['input']>;
+  showDetailsTable?: InputMaybe<Scalars['Boolean']['input']>;
+  showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
+  showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
+  showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
+  site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  structureId?: InputMaybe<Scalars['Int']['input']>;
+  text?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  trendLineDirection?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  trendLineLabel?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  type?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  widgetInstructions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  withStructure?: InputMaybe<Scalars['Boolean']['input']>;
+  xAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  xAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
 };
 
 export type Validation_MatrixField = Validation_NumberValidator_BlockType;
@@ -27946,7 +29305,97 @@ export type Views_View_BlockTypeImageArgs = {
   whereNull?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type WidgetsSectionEntryUnion = Widgets_ColorFilterTool_Entry | Widgets_HubblePlot_Entry | Widgets_IsochronePlot_Entry | Widgets_LightCurveTool_Entry | Widgets_OrbitalSim_Entry | Widgets_SortableTable_Entry | Widgets_SourceSelector_Entry;
+export type WidgetDataTable_BlockType = ElementInterface & SuperTableBlockInterface & {
+  __typename?: 'widgetDataTable_BlockType';
+  /** Return a number of related elements for a field. */
+  _count?: Maybe<Scalars['Int']['output']>;
+  /** Whether the element is archived. */
+  archived?: Maybe<Scalars['Boolean']['output']>;
+  /** The date the element was created. */
+  dateCreated?: Maybe<Scalars['DateTime']['output']>;
+  /** The date the element was last updated. */
+  dateUpdated?: Maybe<Scalars['DateTime']['output']>;
+  /** Whether the element is enabled. */
+  enabled?: Maybe<Scalars['Boolean']['output']>;
+  /** The ID of the field that owns the Super Table block. */
+  fieldId: Scalars['Int']['output'];
+  /** The ID of the entity */
+  id?: Maybe<Scalars['ID']['output']>;
+  /** The language of the site element is associated with. */
+  language?: Maybe<Scalars['String']['output']>;
+  /** The ID of the primary owner of the Super Table block. */
+  primaryOwnerId: Scalars['Int']['output'];
+  /** The element’s search score, if the `search` parameter was used when querying for the element. */
+  searchScore?: Maybe<Scalars['Int']['output']>;
+  /** The handle of the site the element is associated with. */
+  siteHandle?: Maybe<Scalars['String']['output']>;
+  /** The ID of the site the element is associated with. */
+  siteId?: Maybe<Scalars['Int']['output']>;
+  /** The unique identifier for an element-site relation. */
+  siteSettingsId?: Maybe<Scalars['ID']['output']>;
+  /** The element’s slug. */
+  slug?: Maybe<Scalars['String']['output']>;
+  /** The sort order of the Super Table block within the owner element field. */
+  sortOrder?: Maybe<Scalars['Int']['output']>;
+  /** The element’s status. */
+  status?: Maybe<Scalars['String']['output']>;
+  tableRow: Array<Maybe<TableRow_MatrixField>>;
+  /** The element’s title. */
+  title?: Maybe<Scalars['String']['output']>;
+  /** Whether the element has been soft-deleted. */
+  trashed?: Maybe<Scalars['Boolean']['output']>;
+  /** The ID of the Super Table block‘s type. */
+  typeId: Scalars['Int']['output'];
+  /** The UID of the entity */
+  uid?: Maybe<Scalars['String']['output']>;
+  /** The element’s URI. */
+  uri?: Maybe<Scalars['String']['output']>;
+};
+
+
+export type WidgetDataTable_BlockType_CountArgs = {
+  field: Scalars['String']['input'];
+};
+
+
+export type WidgetDataTable_BlockTypeTableRowArgs = {
+  dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  fieldId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  primaryOwnerId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAssets?: InputMaybe<Array<InputMaybe<AssetCriteriaInput>>>;
+  relatedToCategories?: InputMaybe<Array<InputMaybe<CategoryCriteriaInput>>>;
+  relatedToEntries?: InputMaybe<Array<InputMaybe<EntryCriteriaInput>>>;
+  relatedToTags?: InputMaybe<Array<InputMaybe<TagCriteriaInput>>>;
+  relatedToUsers?: InputMaybe<Array<InputMaybe<UserCriteriaInput>>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  searchTermOptions?: InputMaybe<SearchTermOptions>;
+  site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  type?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type WidgetDataTable_SuperTableField = WidgetDataTable_BlockType;
+
+export type WidgetsSectionEntryUnion = Widgets_ColorFilterTool_Entry | Widgets_HubblePlot_Entry | Widgets_HubblePlotterFillIn_Entry | Widgets_IsochronePlot_Entry | Widgets_LightCurveTool_Entry | Widgets_OrbitalSim_Entry | Widgets_SortableTable_Entry | Widgets_SourceSelector_Entry;
 
 export type Widgets_ColorFilterTool_Entry = ElementInterface & EntryInterface & {
   __typename?: 'widgets_colorFilterTool_Entry';
@@ -28136,6 +29585,8 @@ export type Widgets_ColorFilterTool_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -28153,6 +29604,7 @@ export type Widgets_ColorFilterTool_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -28246,6 +29698,8 @@ export type Widgets_ColorFilterTool_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -28263,6 +29717,7 @@ export type Widgets_ColorFilterTool_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -28393,6 +29848,8 @@ export type Widgets_ColorFilterTool_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -28410,6 +29867,7 @@ export type Widgets_ColorFilterTool_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -28513,6 +29971,8 @@ export type Widgets_ColorFilterTool_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -28530,6 +29990,7 @@ export type Widgets_ColorFilterTool_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -28623,6 +30084,8 @@ export type Widgets_ColorFilterTool_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -28640,6 +30103,7 @@ export type Widgets_ColorFilterTool_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -28733,6 +30197,8 @@ export type Widgets_ColorFilterTool_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -28750,6 +30216,7 @@ export type Widgets_ColorFilterTool_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -28843,6 +30310,8 @@ export type Widgets_ColorFilterTool_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -28860,6 +30329,7 @@ export type Widgets_ColorFilterTool_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -28995,8 +30465,6 @@ export type Widgets_HubblePlot_Entry = ElementInterface & EntryInterface & {
   uri?: Maybe<Scalars['String']['output']>;
   /** The element’s full URL */
   url?: Maybe<Scalars['String']['output']>;
-  xAxisMax?: Maybe<Scalars['Number']['output']>;
-  yAxisMax?: Maybe<Scalars['Number']['output']>;
 };
 
 
@@ -29075,6 +30543,8 @@ export type Widgets_HubblePlot_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -29092,6 +30562,7 @@ export type Widgets_HubblePlot_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -29185,6 +30656,8 @@ export type Widgets_HubblePlot_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -29202,6 +30675,7 @@ export type Widgets_HubblePlot_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -29295,6 +30769,8 @@ export type Widgets_HubblePlot_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -29312,6 +30788,7 @@ export type Widgets_HubblePlot_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -29486,6 +30963,8 @@ export type Widgets_HubblePlot_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -29503,6 +30982,7 @@ export type Widgets_HubblePlot_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -29596,6 +31076,8 @@ export type Widgets_HubblePlot_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -29613,6 +31095,7 @@ export type Widgets_HubblePlot_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -29706,6 +31189,8 @@ export type Widgets_HubblePlot_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -29723,6 +31208,7 @@ export type Widgets_HubblePlot_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -29816,6 +31302,8 @@ export type Widgets_HubblePlot_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -29833,6 +31321,1223 @@ export type Widgets_HubblePlot_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
+  site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  structureId?: InputMaybe<Scalars['Int']['input']>;
+  text?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  trendLineDirection?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  trendLineLabel?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  type?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  widgetInstructions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  withStructure?: InputMaybe<Scalars['Boolean']['input']>;
+  xAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  xAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+};
+
+export type Widgets_HubblePlotterFillIn_Entry = ElementInterface & EntryInterface & {
+  __typename?: 'widgets_hubblePlotterFillIn_Entry';
+  /** Return a number of related elements for a field. */
+  _count?: Maybe<Scalars['Int']['output']>;
+  /** The entry’s ancestors, if the section is a structure. Accepts the same arguments as the `entries` query. */
+  ancestors: Array<EntryInterface>;
+  /** Whether the element is archived. */
+  archived?: Maybe<Scalars['Boolean']['output']>;
+  /** Returns the entry’s canonical ID. */
+  canonicalId?: Maybe<Scalars['Int']['output']>;
+  /** Returns the entry’s canonical UUID. */
+  canonicalUid?: Maybe<Scalars['String']['output']>;
+  /** The entry’s children, if the section is a structure. Accepts the same arguments as the `entries` query. */
+  children: Array<EntryInterface>;
+  /** The date the element was created. */
+  dateCreated?: Maybe<Scalars['DateTime']['output']>;
+  /** The date the element was last updated. */
+  dateUpdated?: Maybe<Scalars['DateTime']['output']>;
+  /** The entry’s descendants, if the section is a structure. Accepts the same arguments as the `entries` query. */
+  descendants: Array<EntryInterface>;
+  /** The draft ID (from the `drafts` table). */
+  draftId?: Maybe<Scalars['Int']['output']>;
+  /** The name of the draft. */
+  draftName?: Maybe<Scalars['String']['output']>;
+  /** The notes for the draft. */
+  draftNotes?: Maybe<Scalars['String']['output']>;
+  /** Whether the element is enabled. */
+  enabled?: Maybe<Scalars['Boolean']['output']>;
+  /** Whether the element is enabled for the site. */
+  enabledForSite?: Maybe<Scalars['Boolean']['output']>;
+  /** The expiry date of the entry. */
+  expiryDate?: Maybe<Scalars['DateTime']['output']>;
+  /** The ID of the entity */
+  id?: Maybe<Scalars['ID']['output']>;
+  /** Returns whether this is a draft. */
+  isDraft?: Maybe<Scalars['Boolean']['output']>;
+  /** Returns whether this is a revision. */
+  isRevision?: Maybe<Scalars['Boolean']['output']>;
+  /** Returns whether this is an unpublished draft. */
+  isUnpublishedDraft?: Maybe<Scalars['Boolean']['output']>;
+  json: Array<Maybe<AssetInterface>>;
+  /** The language of the site element is associated with. */
+  language?: Maybe<Scalars['String']['output']>;
+  /** The element’s level within its structure */
+  level?: Maybe<Scalars['Int']['output']>;
+  /** The element’s left position within its structure. */
+  lft?: Maybe<Scalars['Int']['output']>;
+  /** The same element in other locales. */
+  localized: Array<EntryInterface>;
+  /** Returns the next element relative to this one, from a given set of criteria. */
+  next?: Maybe<EntryInterface>;
+  /** The entry’s parent, if the section is a structure. */
+  parent?: Maybe<EntryInterface>;
+  plottableGalaxies: Array<Maybe<PlottableGalaxies_MatrixField>>;
+  /** The entry’s post date. */
+  postDate?: Maybe<Scalars['DateTime']['output']>;
+  /** Returns the previous element relative to this one, from a given set of criteria. */
+  prev?: Maybe<EntryInterface>;
+  referencedQuestionEntry: Array<Maybe<EntryInterface>>;
+  referencedQuestionEntryAddtl: Array<Maybe<EntryInterface>>;
+  /** The revision ID (from the `revisions` table). */
+  revisionId?: Maybe<Scalars['Int']['output']>;
+  /** The revision notes (from the `revisions` table). */
+  revisionNotes?: Maybe<Scalars['String']['output']>;
+  /** The element’s right position within its structure. */
+  rgt?: Maybe<Scalars['Int']['output']>;
+  /** The element’s structure’s root ID */
+  root?: Maybe<Scalars['Int']['output']>;
+  /** The element’s search score, if the `search` parameter was used when querying for the element. */
+  searchScore?: Maybe<Scalars['Int']['output']>;
+  /** The handle of the section that contains the entry. */
+  sectionHandle: Scalars['String']['output'];
+  /** The ID of the section that contains the entry. */
+  sectionId: Scalars['Int']['output'];
+  showTrendLine?: Maybe<Scalars['Boolean']['output']>;
+  /** The handle of the site the element is associated with. */
+  siteHandle?: Maybe<Scalars['String']['output']>;
+  /** The ID of the site the element is associated with. */
+  siteId?: Maybe<Scalars['Int']['output']>;
+  /** The unique identifier for an element-site relation. */
+  siteSettingsId?: Maybe<Scalars['ID']['output']>;
+  /** The element’s slug. */
+  slug?: Maybe<Scalars['String']['output']>;
+  /**
+   * Returns the entry’s canonical ID.
+   * @deprecated this field has been deprecated since Craft 3.7.7. Use `canonicalId` instead.
+   */
+  sourceId?: Maybe<Scalars['Int']['output']>;
+  /**
+   * Returns the entry’s canonical UUID.
+   * @deprecated this field has been deprecated since Craft 3.7.7. Use `canonicalUid` instead.
+   */
+  sourceUid?: Maybe<Scalars['String']['output']>;
+  /** The element’s status. */
+  status?: Maybe<Scalars['String']['output']>;
+  /** The element’s structure ID. */
+  structureId?: Maybe<Scalars['Int']['output']>;
+  /** The element’s title. */
+  title?: Maybe<Scalars['String']['output']>;
+  /** Whether the element has been soft-deleted. */
+  trashed?: Maybe<Scalars['Boolean']['output']>;
+  /** The handle of the entry type that contains the entry. */
+  typeHandle: Scalars['String']['output'];
+  /** The ID of the entry type that contains the entry. */
+  typeId: Scalars['Int']['output'];
+  /** The UID of the entity */
+  uid?: Maybe<Scalars['String']['output']>;
+  /** The element’s URI. */
+  uri?: Maybe<Scalars['String']['output']>;
+  /** The element’s full URL */
+  url?: Maybe<Scalars['String']['output']>;
+};
+
+
+export type Widgets_HubblePlotterFillIn_Entry_CountArgs = {
+  field: Scalars['String']['input'];
+};
+
+
+export type Widgets_HubblePlotterFillIn_EntryAncestorsArgs = {
+  addTimeControls?: InputMaybe<Scalars['Boolean']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  allowOrbitRotation?: InputMaybe<Scalars['Boolean']['input']>;
+  ancestorDist?: InputMaybe<Scalars['Int']['input']>;
+  ancestorOf?: InputMaybe<Scalars['Int']['input']>;
+  answerType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorGroup?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  authorGroupId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  containsSwappableOrbits?: InputMaybe<Scalars['Boolean']['input']>;
+  dataset?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dec?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  defaultZoom?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  descendantDist?: InputMaybe<Scalars['Int']['input']>;
+  descendantOf?: InputMaybe<Scalars['Int']['input']>;
+  description?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  displayName?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  distance?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  editable?: InputMaybe<Scalars['Boolean']['input']>;
+  enableZoom?: InputMaybe<Scalars['Boolean']['input']>;
+  equation?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  expiryDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  featuredImage?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filter?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterColorOptions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterToolActions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  galacticLatitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  galacticLongitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hasDescendants?: InputMaybe<Scalars['Boolean']['input']>;
+  hasMovingSource?: InputMaybe<Scalars['Boolean']['input']>;
+  hasSavePoint?: InputMaybe<Scalars['Boolean']['input']>;
+  header?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hideTitle?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  image?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  imageAlbum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  includeScatterPlot?: InputMaybe<Scalars['Boolean']['input']>;
+  investigationEntries?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  isEditable?: InputMaybe<Scalars['Boolean']['input']>;
+  isVisible?: InputMaybe<Scalars['Boolean']['input']>;
+  json?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  leaves?: InputMaybe<Scalars['Boolean']['input']>;
+  level?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  linkTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  maximum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  minimum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mixedLink?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mjd?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  nextSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  pageType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  plotPoints?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  positionedAfter?: InputMaybe<Scalars['Int']['input']>;
+  positionedBefore?: InputMaybe<Scalars['Int']['input']>;
+  postDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  precision?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  prevSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAssets?: InputMaybe<Array<InputMaybe<AssetCriteriaInput>>>;
+  relatedToCategories?: InputMaybe<Array<InputMaybe<CategoryCriteriaInput>>>;
+  relatedToEntries?: InputMaybe<Array<InputMaybe<EntryCriteriaInput>>>;
+  relatedToTags?: InputMaybe<Array<InputMaybe<TagCriteriaInput>>>;
+  relatedToUsers?: InputMaybe<Array<InputMaybe<UserCriteriaInput>>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  searchTermOptions?: InputMaybe<SearchTermOptions>;
+  section?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sectionId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  showDetailsOnSelect?: InputMaybe<Scalars['Boolean']['input']>;
+  showDetailsTable?: InputMaybe<Scalars['Boolean']['input']>;
+  showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
+  showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
+  showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
+  site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  structureId?: InputMaybe<Scalars['Int']['input']>;
+  text?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  trendLineDirection?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  trendLineLabel?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  type?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  widgetInstructions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  withStructure?: InputMaybe<Scalars['Boolean']['input']>;
+  xAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  xAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+};
+
+
+export type Widgets_HubblePlotterFillIn_EntryChildrenArgs = {
+  addTimeControls?: InputMaybe<Scalars['Boolean']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  allowOrbitRotation?: InputMaybe<Scalars['Boolean']['input']>;
+  ancestorDist?: InputMaybe<Scalars['Int']['input']>;
+  ancestorOf?: InputMaybe<Scalars['Int']['input']>;
+  answerType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorGroup?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  authorGroupId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  containsSwappableOrbits?: InputMaybe<Scalars['Boolean']['input']>;
+  dataset?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dec?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  defaultZoom?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  descendantDist?: InputMaybe<Scalars['Int']['input']>;
+  descendantOf?: InputMaybe<Scalars['Int']['input']>;
+  description?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  displayName?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  distance?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  editable?: InputMaybe<Scalars['Boolean']['input']>;
+  enableZoom?: InputMaybe<Scalars['Boolean']['input']>;
+  equation?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  expiryDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  featuredImage?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filter?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterColorOptions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterToolActions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  galacticLatitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  galacticLongitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hasDescendants?: InputMaybe<Scalars['Boolean']['input']>;
+  hasMovingSource?: InputMaybe<Scalars['Boolean']['input']>;
+  hasSavePoint?: InputMaybe<Scalars['Boolean']['input']>;
+  header?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hideTitle?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  image?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  imageAlbum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  includeScatterPlot?: InputMaybe<Scalars['Boolean']['input']>;
+  investigationEntries?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  isEditable?: InputMaybe<Scalars['Boolean']['input']>;
+  isVisible?: InputMaybe<Scalars['Boolean']['input']>;
+  json?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  leaves?: InputMaybe<Scalars['Boolean']['input']>;
+  level?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  linkTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  maximum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  minimum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mixedLink?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mjd?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  nextSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  pageType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  plotPoints?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  positionedAfter?: InputMaybe<Scalars['Int']['input']>;
+  positionedBefore?: InputMaybe<Scalars['Int']['input']>;
+  postDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  precision?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  prevSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAssets?: InputMaybe<Array<InputMaybe<AssetCriteriaInput>>>;
+  relatedToCategories?: InputMaybe<Array<InputMaybe<CategoryCriteriaInput>>>;
+  relatedToEntries?: InputMaybe<Array<InputMaybe<EntryCriteriaInput>>>;
+  relatedToTags?: InputMaybe<Array<InputMaybe<TagCriteriaInput>>>;
+  relatedToUsers?: InputMaybe<Array<InputMaybe<UserCriteriaInput>>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  searchTermOptions?: InputMaybe<SearchTermOptions>;
+  section?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sectionId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  showDetailsOnSelect?: InputMaybe<Scalars['Boolean']['input']>;
+  showDetailsTable?: InputMaybe<Scalars['Boolean']['input']>;
+  showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
+  showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
+  showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
+  site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  structureId?: InputMaybe<Scalars['Int']['input']>;
+  text?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  trendLineDirection?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  trendLineLabel?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  type?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  widgetInstructions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  withStructure?: InputMaybe<Scalars['Boolean']['input']>;
+  xAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  xAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+};
+
+
+export type Widgets_HubblePlotterFillIn_EntryDescendantsArgs = {
+  addTimeControls?: InputMaybe<Scalars['Boolean']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  allowOrbitRotation?: InputMaybe<Scalars['Boolean']['input']>;
+  ancestorDist?: InputMaybe<Scalars['Int']['input']>;
+  ancestorOf?: InputMaybe<Scalars['Int']['input']>;
+  answerType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorGroup?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  authorGroupId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  containsSwappableOrbits?: InputMaybe<Scalars['Boolean']['input']>;
+  dataset?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dec?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  defaultZoom?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  descendantDist?: InputMaybe<Scalars['Int']['input']>;
+  descendantOf?: InputMaybe<Scalars['Int']['input']>;
+  description?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  displayName?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  distance?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  editable?: InputMaybe<Scalars['Boolean']['input']>;
+  enableZoom?: InputMaybe<Scalars['Boolean']['input']>;
+  equation?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  expiryDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  featuredImage?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filter?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterColorOptions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterToolActions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  galacticLatitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  galacticLongitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hasDescendants?: InputMaybe<Scalars['Boolean']['input']>;
+  hasMovingSource?: InputMaybe<Scalars['Boolean']['input']>;
+  hasSavePoint?: InputMaybe<Scalars['Boolean']['input']>;
+  header?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hideTitle?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  image?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  imageAlbum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  includeScatterPlot?: InputMaybe<Scalars['Boolean']['input']>;
+  investigationEntries?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  isEditable?: InputMaybe<Scalars['Boolean']['input']>;
+  isVisible?: InputMaybe<Scalars['Boolean']['input']>;
+  json?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  leaves?: InputMaybe<Scalars['Boolean']['input']>;
+  level?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  linkTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  maximum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  minimum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mixedLink?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mjd?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  nextSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  pageType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  plotPoints?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  positionedAfter?: InputMaybe<Scalars['Int']['input']>;
+  positionedBefore?: InputMaybe<Scalars['Int']['input']>;
+  postDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  precision?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  prevSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAssets?: InputMaybe<Array<InputMaybe<AssetCriteriaInput>>>;
+  relatedToCategories?: InputMaybe<Array<InputMaybe<CategoryCriteriaInput>>>;
+  relatedToEntries?: InputMaybe<Array<InputMaybe<EntryCriteriaInput>>>;
+  relatedToTags?: InputMaybe<Array<InputMaybe<TagCriteriaInput>>>;
+  relatedToUsers?: InputMaybe<Array<InputMaybe<UserCriteriaInput>>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  searchTermOptions?: InputMaybe<SearchTermOptions>;
+  section?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sectionId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  showDetailsOnSelect?: InputMaybe<Scalars['Boolean']['input']>;
+  showDetailsTable?: InputMaybe<Scalars['Boolean']['input']>;
+  showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
+  showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
+  showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
+  site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  structureId?: InputMaybe<Scalars['Int']['input']>;
+  text?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  trendLineDirection?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  trendLineLabel?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  type?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  widgetInstructions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  withStructure?: InputMaybe<Scalars['Boolean']['input']>;
+  xAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  xAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+};
+
+
+export type Widgets_HubblePlotterFillIn_EntryJsonArgs = {
+  dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateModified?: InputMaybe<Scalars['String']['input']>;
+  dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  filename?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  folderId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hasAlt?: InputMaybe<Scalars['Boolean']['input']>;
+  height?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  includeSubfolders?: InputMaybe<Scalars['Boolean']['input']>;
+  kind?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAssets?: InputMaybe<Array<InputMaybe<AssetCriteriaInput>>>;
+  relatedToCategories?: InputMaybe<Array<InputMaybe<CategoryCriteriaInput>>>;
+  relatedToEntries?: InputMaybe<Array<InputMaybe<EntryCriteriaInput>>>;
+  relatedToTags?: InputMaybe<Array<InputMaybe<TagCriteriaInput>>>;
+  relatedToUsers?: InputMaybe<Array<InputMaybe<UserCriteriaInput>>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  searchTermOptions?: InputMaybe<SearchTermOptions>;
+  site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  size?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uploader?: InputMaybe<Scalars['QueryArgument']['input']>;
+  uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  volume?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  volumeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  width?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  withTransforms?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type Widgets_HubblePlotterFillIn_EntryLocalizedArgs = {
+  addTimeControls?: InputMaybe<Scalars['Boolean']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  allowOrbitRotation?: InputMaybe<Scalars['Boolean']['input']>;
+  ancestorDist?: InputMaybe<Scalars['Int']['input']>;
+  ancestorOf?: InputMaybe<Scalars['Int']['input']>;
+  answerType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorGroup?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  authorGroupId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  containsSwappableOrbits?: InputMaybe<Scalars['Boolean']['input']>;
+  dataset?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dec?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  defaultZoom?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  descendantDist?: InputMaybe<Scalars['Int']['input']>;
+  descendantOf?: InputMaybe<Scalars['Int']['input']>;
+  description?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  displayName?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  distance?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  editable?: InputMaybe<Scalars['Boolean']['input']>;
+  enableZoom?: InputMaybe<Scalars['Boolean']['input']>;
+  equation?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  expiryDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  featuredImage?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filter?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterColorOptions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterToolActions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  galacticLatitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  galacticLongitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hasDescendants?: InputMaybe<Scalars['Boolean']['input']>;
+  hasMovingSource?: InputMaybe<Scalars['Boolean']['input']>;
+  hasSavePoint?: InputMaybe<Scalars['Boolean']['input']>;
+  header?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hideTitle?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  image?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  imageAlbum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  includeScatterPlot?: InputMaybe<Scalars['Boolean']['input']>;
+  investigationEntries?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  isEditable?: InputMaybe<Scalars['Boolean']['input']>;
+  isVisible?: InputMaybe<Scalars['Boolean']['input']>;
+  json?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  leaves?: InputMaybe<Scalars['Boolean']['input']>;
+  level?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  linkTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  maximum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  minimum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mixedLink?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mjd?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  nextSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  pageType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  plotPoints?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  positionedAfter?: InputMaybe<Scalars['Int']['input']>;
+  positionedBefore?: InputMaybe<Scalars['Int']['input']>;
+  postDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  precision?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  prevSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAssets?: InputMaybe<Array<InputMaybe<AssetCriteriaInput>>>;
+  relatedToCategories?: InputMaybe<Array<InputMaybe<CategoryCriteriaInput>>>;
+  relatedToEntries?: InputMaybe<Array<InputMaybe<EntryCriteriaInput>>>;
+  relatedToTags?: InputMaybe<Array<InputMaybe<TagCriteriaInput>>>;
+  relatedToUsers?: InputMaybe<Array<InputMaybe<UserCriteriaInput>>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  searchTermOptions?: InputMaybe<SearchTermOptions>;
+  section?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sectionId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  showDetailsOnSelect?: InputMaybe<Scalars['Boolean']['input']>;
+  showDetailsTable?: InputMaybe<Scalars['Boolean']['input']>;
+  showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
+  showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
+  showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
+  site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  structureId?: InputMaybe<Scalars['Int']['input']>;
+  text?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  trendLineDirection?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  trendLineLabel?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  type?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  widgetInstructions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  withStructure?: InputMaybe<Scalars['Boolean']['input']>;
+  xAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  xAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+};
+
+
+export type Widgets_HubblePlotterFillIn_EntryNextArgs = {
+  addTimeControls?: InputMaybe<Scalars['Boolean']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  allowOrbitRotation?: InputMaybe<Scalars['Boolean']['input']>;
+  ancestorDist?: InputMaybe<Scalars['Int']['input']>;
+  ancestorOf?: InputMaybe<Scalars['Int']['input']>;
+  answerType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorGroup?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  authorGroupId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  containsSwappableOrbits?: InputMaybe<Scalars['Boolean']['input']>;
+  dataset?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dec?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  defaultZoom?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  descendantDist?: InputMaybe<Scalars['Int']['input']>;
+  descendantOf?: InputMaybe<Scalars['Int']['input']>;
+  description?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  displayName?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  distance?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  editable?: InputMaybe<Scalars['Boolean']['input']>;
+  enableZoom?: InputMaybe<Scalars['Boolean']['input']>;
+  equation?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  expiryDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  featuredImage?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filter?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterColorOptions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterToolActions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  galacticLatitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  galacticLongitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hasDescendants?: InputMaybe<Scalars['Boolean']['input']>;
+  hasMovingSource?: InputMaybe<Scalars['Boolean']['input']>;
+  hasSavePoint?: InputMaybe<Scalars['Boolean']['input']>;
+  header?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hideTitle?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  image?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  imageAlbum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  includeScatterPlot?: InputMaybe<Scalars['Boolean']['input']>;
+  investigationEntries?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  isEditable?: InputMaybe<Scalars['Boolean']['input']>;
+  isVisible?: InputMaybe<Scalars['Boolean']['input']>;
+  json?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  leaves?: InputMaybe<Scalars['Boolean']['input']>;
+  level?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  linkTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  maximum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  minimum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mixedLink?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mjd?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  nextSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  pageType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  plotPoints?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  positionedAfter?: InputMaybe<Scalars['Int']['input']>;
+  positionedBefore?: InputMaybe<Scalars['Int']['input']>;
+  postDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  precision?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  prevSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAssets?: InputMaybe<Array<InputMaybe<AssetCriteriaInput>>>;
+  relatedToCategories?: InputMaybe<Array<InputMaybe<CategoryCriteriaInput>>>;
+  relatedToEntries?: InputMaybe<Array<InputMaybe<EntryCriteriaInput>>>;
+  relatedToTags?: InputMaybe<Array<InputMaybe<TagCriteriaInput>>>;
+  relatedToUsers?: InputMaybe<Array<InputMaybe<UserCriteriaInput>>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  searchTermOptions?: InputMaybe<SearchTermOptions>;
+  section?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sectionId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  showDetailsOnSelect?: InputMaybe<Scalars['Boolean']['input']>;
+  showDetailsTable?: InputMaybe<Scalars['Boolean']['input']>;
+  showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
+  showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
+  showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
+  site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  structureId?: InputMaybe<Scalars['Int']['input']>;
+  text?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  trendLineDirection?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  trendLineLabel?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  type?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  widgetInstructions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  withStructure?: InputMaybe<Scalars['Boolean']['input']>;
+  xAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  xAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+};
+
+
+export type Widgets_HubblePlotterFillIn_EntryParentArgs = {
+  addTimeControls?: InputMaybe<Scalars['Boolean']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  allowOrbitRotation?: InputMaybe<Scalars['Boolean']['input']>;
+  ancestorDist?: InputMaybe<Scalars['Int']['input']>;
+  ancestorOf?: InputMaybe<Scalars['Int']['input']>;
+  answerType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorGroup?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  authorGroupId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  containsSwappableOrbits?: InputMaybe<Scalars['Boolean']['input']>;
+  dataset?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dec?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  defaultZoom?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  descendantDist?: InputMaybe<Scalars['Int']['input']>;
+  descendantOf?: InputMaybe<Scalars['Int']['input']>;
+  description?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  displayName?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  distance?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  editable?: InputMaybe<Scalars['Boolean']['input']>;
+  enableZoom?: InputMaybe<Scalars['Boolean']['input']>;
+  equation?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  expiryDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  featuredImage?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filter?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterColorOptions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterToolActions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  galacticLatitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  galacticLongitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hasDescendants?: InputMaybe<Scalars['Boolean']['input']>;
+  hasMovingSource?: InputMaybe<Scalars['Boolean']['input']>;
+  hasSavePoint?: InputMaybe<Scalars['Boolean']['input']>;
+  header?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hideTitle?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  image?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  imageAlbum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  includeScatterPlot?: InputMaybe<Scalars['Boolean']['input']>;
+  investigationEntries?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  isEditable?: InputMaybe<Scalars['Boolean']['input']>;
+  isVisible?: InputMaybe<Scalars['Boolean']['input']>;
+  json?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  leaves?: InputMaybe<Scalars['Boolean']['input']>;
+  level?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  linkTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  maximum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  minimum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mixedLink?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mjd?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  nextSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  pageType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  plotPoints?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  positionedAfter?: InputMaybe<Scalars['Int']['input']>;
+  positionedBefore?: InputMaybe<Scalars['Int']['input']>;
+  postDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  precision?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  prevSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAssets?: InputMaybe<Array<InputMaybe<AssetCriteriaInput>>>;
+  relatedToCategories?: InputMaybe<Array<InputMaybe<CategoryCriteriaInput>>>;
+  relatedToEntries?: InputMaybe<Array<InputMaybe<EntryCriteriaInput>>>;
+  relatedToTags?: InputMaybe<Array<InputMaybe<TagCriteriaInput>>>;
+  relatedToUsers?: InputMaybe<Array<InputMaybe<UserCriteriaInput>>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  searchTermOptions?: InputMaybe<SearchTermOptions>;
+  section?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sectionId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  showDetailsOnSelect?: InputMaybe<Scalars['Boolean']['input']>;
+  showDetailsTable?: InputMaybe<Scalars['Boolean']['input']>;
+  showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
+  showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
+  showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
+  site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  structureId?: InputMaybe<Scalars['Int']['input']>;
+  text?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  trendLineDirection?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  trendLineLabel?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  type?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  widgetInstructions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  withStructure?: InputMaybe<Scalars['Boolean']['input']>;
+  xAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  xAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+};
+
+
+export type Widgets_HubblePlotterFillIn_EntryPlottableGalaxiesArgs = {
+  dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  fieldId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  primaryOwnerId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAssets?: InputMaybe<Array<InputMaybe<AssetCriteriaInput>>>;
+  relatedToCategories?: InputMaybe<Array<InputMaybe<CategoryCriteriaInput>>>;
+  relatedToEntries?: InputMaybe<Array<InputMaybe<EntryCriteriaInput>>>;
+  relatedToTags?: InputMaybe<Array<InputMaybe<TagCriteriaInput>>>;
+  relatedToUsers?: InputMaybe<Array<InputMaybe<UserCriteriaInput>>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  searchTermOptions?: InputMaybe<SearchTermOptions>;
+  site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  type?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type Widgets_HubblePlotterFillIn_EntryPrevArgs = {
+  addTimeControls?: InputMaybe<Scalars['Boolean']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  allowOrbitRotation?: InputMaybe<Scalars['Boolean']['input']>;
+  ancestorDist?: InputMaybe<Scalars['Int']['input']>;
+  ancestorOf?: InputMaybe<Scalars['Int']['input']>;
+  answerType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorGroup?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  authorGroupId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  containsSwappableOrbits?: InputMaybe<Scalars['Boolean']['input']>;
+  dataset?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dec?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  defaultZoom?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  descendantDist?: InputMaybe<Scalars['Int']['input']>;
+  descendantOf?: InputMaybe<Scalars['Int']['input']>;
+  description?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  displayName?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  distance?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  editable?: InputMaybe<Scalars['Boolean']['input']>;
+  enableZoom?: InputMaybe<Scalars['Boolean']['input']>;
+  equation?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  expiryDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  featuredImage?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filter?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterColorOptions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterToolActions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  galacticLatitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  galacticLongitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hasDescendants?: InputMaybe<Scalars['Boolean']['input']>;
+  hasMovingSource?: InputMaybe<Scalars['Boolean']['input']>;
+  hasSavePoint?: InputMaybe<Scalars['Boolean']['input']>;
+  header?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hideTitle?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  image?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  imageAlbum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  includeScatterPlot?: InputMaybe<Scalars['Boolean']['input']>;
+  investigationEntries?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  isEditable?: InputMaybe<Scalars['Boolean']['input']>;
+  isVisible?: InputMaybe<Scalars['Boolean']['input']>;
+  json?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  leaves?: InputMaybe<Scalars['Boolean']['input']>;
+  level?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  linkTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  maximum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  minimum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mixedLink?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mjd?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  nextSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  pageType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  plotPoints?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  positionedAfter?: InputMaybe<Scalars['Int']['input']>;
+  positionedBefore?: InputMaybe<Scalars['Int']['input']>;
+  postDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  precision?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  prevSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAssets?: InputMaybe<Array<InputMaybe<AssetCriteriaInput>>>;
+  relatedToCategories?: InputMaybe<Array<InputMaybe<CategoryCriteriaInput>>>;
+  relatedToEntries?: InputMaybe<Array<InputMaybe<EntryCriteriaInput>>>;
+  relatedToTags?: InputMaybe<Array<InputMaybe<TagCriteriaInput>>>;
+  relatedToUsers?: InputMaybe<Array<InputMaybe<UserCriteriaInput>>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  searchTermOptions?: InputMaybe<SearchTermOptions>;
+  section?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sectionId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  showDetailsOnSelect?: InputMaybe<Scalars['Boolean']['input']>;
+  showDetailsTable?: InputMaybe<Scalars['Boolean']['input']>;
+  showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
+  showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
+  showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
+  site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  structureId?: InputMaybe<Scalars['Int']['input']>;
+  text?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  trendLineDirection?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  trendLineLabel?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  type?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  widgetInstructions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  withStructure?: InputMaybe<Scalars['Boolean']['input']>;
+  xAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  xAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+};
+
+
+export type Widgets_HubblePlotterFillIn_EntryReferencedQuestionEntryArgs = {
+  addTimeControls?: InputMaybe<Scalars['Boolean']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  allowOrbitRotation?: InputMaybe<Scalars['Boolean']['input']>;
+  ancestorDist?: InputMaybe<Scalars['Int']['input']>;
+  ancestorOf?: InputMaybe<Scalars['Int']['input']>;
+  answerType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorGroup?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  authorGroupId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  containsSwappableOrbits?: InputMaybe<Scalars['Boolean']['input']>;
+  dataset?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dec?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  defaultZoom?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  descendantDist?: InputMaybe<Scalars['Int']['input']>;
+  descendantOf?: InputMaybe<Scalars['Int']['input']>;
+  description?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  displayName?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  distance?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  editable?: InputMaybe<Scalars['Boolean']['input']>;
+  enableZoom?: InputMaybe<Scalars['Boolean']['input']>;
+  equation?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  expiryDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  featuredImage?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filter?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterColorOptions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterToolActions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  galacticLatitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  galacticLongitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hasDescendants?: InputMaybe<Scalars['Boolean']['input']>;
+  hasMovingSource?: InputMaybe<Scalars['Boolean']['input']>;
+  hasSavePoint?: InputMaybe<Scalars['Boolean']['input']>;
+  header?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hideTitle?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  image?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  imageAlbum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  includeScatterPlot?: InputMaybe<Scalars['Boolean']['input']>;
+  investigationEntries?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  isEditable?: InputMaybe<Scalars['Boolean']['input']>;
+  isVisible?: InputMaybe<Scalars['Boolean']['input']>;
+  json?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  leaves?: InputMaybe<Scalars['Boolean']['input']>;
+  level?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  linkTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  maximum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  minimum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mixedLink?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mjd?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  nextSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  pageType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  plotPoints?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  positionedAfter?: InputMaybe<Scalars['Int']['input']>;
+  positionedBefore?: InputMaybe<Scalars['Int']['input']>;
+  postDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  precision?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  prevSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAssets?: InputMaybe<Array<InputMaybe<AssetCriteriaInput>>>;
+  relatedToCategories?: InputMaybe<Array<InputMaybe<CategoryCriteriaInput>>>;
+  relatedToEntries?: InputMaybe<Array<InputMaybe<EntryCriteriaInput>>>;
+  relatedToTags?: InputMaybe<Array<InputMaybe<TagCriteriaInput>>>;
+  relatedToUsers?: InputMaybe<Array<InputMaybe<UserCriteriaInput>>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  searchTermOptions?: InputMaybe<SearchTermOptions>;
+  section?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sectionId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  showDetailsOnSelect?: InputMaybe<Scalars['Boolean']['input']>;
+  showDetailsTable?: InputMaybe<Scalars['Boolean']['input']>;
+  showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
+  showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
+  showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
+  site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  structureId?: InputMaybe<Scalars['Int']['input']>;
+  text?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  trendLineDirection?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  trendLineLabel?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  type?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  widgetInstructions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  withStructure?: InputMaybe<Scalars['Boolean']['input']>;
+  xAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  xAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  yAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+};
+
+
+export type Widgets_HubblePlotterFillIn_EntryReferencedQuestionEntryAddtlArgs = {
+  addTimeControls?: InputMaybe<Scalars['Boolean']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  allowOrbitRotation?: InputMaybe<Scalars['Boolean']['input']>;
+  ancestorDist?: InputMaybe<Scalars['Int']['input']>;
+  ancestorOf?: InputMaybe<Scalars['Int']['input']>;
+  answerType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorGroup?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  authorGroupId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  authorId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  containsSwappableOrbits?: InputMaybe<Scalars['Boolean']['input']>;
+  dataset?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dec?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  defaultZoom?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  descendantDist?: InputMaybe<Scalars['Int']['input']>;
+  descendantOf?: InputMaybe<Scalars['Int']['input']>;
+  description?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  displayName?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  distance?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  editable?: InputMaybe<Scalars['Boolean']['input']>;
+  enableZoom?: InputMaybe<Scalars['Boolean']['input']>;
+  equation?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  expiryDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  featuredImage?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filter?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterColorOptions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filterToolActions?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  galacticLatitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  galacticLongitude?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hasDescendants?: InputMaybe<Scalars['Boolean']['input']>;
+  hasMovingSource?: InputMaybe<Scalars['Boolean']['input']>;
+  hasSavePoint?: InputMaybe<Scalars['Boolean']['input']>;
+  header?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hideTitle?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  image?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  imageAlbum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  includeScatterPlot?: InputMaybe<Scalars['Boolean']['input']>;
+  investigationEntries?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  isEditable?: InputMaybe<Scalars['Boolean']['input']>;
+  isVisible?: InputMaybe<Scalars['Boolean']['input']>;
+  json?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  leaves?: InputMaybe<Scalars['Boolean']['input']>;
+  level?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  linkTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  maximum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  minimum?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mixedLink?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  mjd?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  nextSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  pageType?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  plotPoints?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  positionedAfter?: InputMaybe<Scalars['Int']['input']>;
+  positionedBefore?: InputMaybe<Scalars['Int']['input']>;
+  postDate?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  precision?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  prevSiblingOf?: InputMaybe<Scalars['Int']['input']>;
+  questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  relatedToAssets?: InputMaybe<Array<InputMaybe<AssetCriteriaInput>>>;
+  relatedToCategories?: InputMaybe<Array<InputMaybe<CategoryCriteriaInput>>>;
+  relatedToEntries?: InputMaybe<Array<InputMaybe<EntryCriteriaInput>>>;
+  relatedToTags?: InputMaybe<Array<InputMaybe<TagCriteriaInput>>>;
+  relatedToUsers?: InputMaybe<Array<InputMaybe<UserCriteriaInput>>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  searchTermOptions?: InputMaybe<SearchTermOptions>;
+  section?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sectionId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  showDetailsOnSelect?: InputMaybe<Scalars['Boolean']['input']>;
+  showDetailsTable?: InputMaybe<Scalars['Boolean']['input']>;
+  showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
+  showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
+  showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -30045,6 +32750,8 @@ export type Widgets_IsochronePlot_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -30062,6 +32769,7 @@ export type Widgets_IsochronePlot_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -30155,6 +32863,8 @@ export type Widgets_IsochronePlot_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -30172,6 +32882,7 @@ export type Widgets_IsochronePlot_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -30265,6 +32976,8 @@ export type Widgets_IsochronePlot_EntryDatasetArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -30282,6 +32995,7 @@ export type Widgets_IsochronePlot_EntryDatasetArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -30375,6 +33089,8 @@ export type Widgets_IsochronePlot_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -30392,6 +33108,7 @@ export type Widgets_IsochronePlot_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -30485,6 +33202,8 @@ export type Widgets_IsochronePlot_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -30502,6 +33221,7 @@ export type Widgets_IsochronePlot_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -30595,6 +33315,8 @@ export type Widgets_IsochronePlot_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -30612,6 +33334,7 @@ export type Widgets_IsochronePlot_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -30705,6 +33428,8 @@ export type Widgets_IsochronePlot_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -30722,6 +33447,7 @@ export type Widgets_IsochronePlot_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -30815,6 +33541,8 @@ export type Widgets_IsochronePlot_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -30832,6 +33560,7 @@ export type Widgets_IsochronePlot_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -31042,6 +33771,8 @@ export type Widgets_LightCurveTool_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -31059,6 +33790,7 @@ export type Widgets_LightCurveTool_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -31152,6 +33884,8 @@ export type Widgets_LightCurveTool_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -31169,6 +33903,7 @@ export type Widgets_LightCurveTool_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -31262,6 +33997,8 @@ export type Widgets_LightCurveTool_EntryDatasetArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -31279,6 +34016,7 @@ export type Widgets_LightCurveTool_EntryDatasetArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -31372,6 +34110,8 @@ export type Widgets_LightCurveTool_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -31389,6 +34129,7 @@ export type Widgets_LightCurveTool_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -31482,6 +34223,8 @@ export type Widgets_LightCurveTool_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -31499,6 +34242,7 @@ export type Widgets_LightCurveTool_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -31592,6 +34336,8 @@ export type Widgets_LightCurveTool_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -31609,6 +34355,7 @@ export type Widgets_LightCurveTool_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -31702,6 +34449,8 @@ export type Widgets_LightCurveTool_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -31719,6 +34468,7 @@ export type Widgets_LightCurveTool_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -31812,6 +34562,8 @@ export type Widgets_LightCurveTool_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -31829,6 +34581,7 @@ export type Widgets_LightCurveTool_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -32042,6 +34795,8 @@ export type Widgets_OrbitalSim_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -32059,6 +34814,7 @@ export type Widgets_OrbitalSim_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -32152,6 +34908,8 @@ export type Widgets_OrbitalSim_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -32169,6 +34927,7 @@ export type Widgets_OrbitalSim_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -32262,6 +35021,8 @@ export type Widgets_OrbitalSim_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -32279,6 +35040,7 @@ export type Widgets_OrbitalSim_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -32372,6 +35134,8 @@ export type Widgets_OrbitalSim_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -32389,6 +35153,7 @@ export type Widgets_OrbitalSim_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -32482,6 +35247,8 @@ export type Widgets_OrbitalSim_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -32499,6 +35266,7 @@ export type Widgets_OrbitalSim_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -32629,6 +35397,8 @@ export type Widgets_OrbitalSim_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -32646,6 +35416,7 @@ export type Widgets_OrbitalSim_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -32739,6 +35510,8 @@ export type Widgets_OrbitalSim_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -32756,6 +35529,7 @@ export type Widgets_OrbitalSim_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -32963,6 +35737,8 @@ export type Widgets_SortableTable_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -32980,6 +35756,7 @@ export type Widgets_SortableTable_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -33073,6 +35850,8 @@ export type Widgets_SortableTable_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -33090,6 +35869,7 @@ export type Widgets_SortableTable_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -33183,6 +35963,8 @@ export type Widgets_SortableTable_EntryDatasetArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -33200,6 +35982,7 @@ export type Widgets_SortableTable_EntryDatasetArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -33293,6 +36076,8 @@ export type Widgets_SortableTable_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -33310,6 +36095,7 @@ export type Widgets_SortableTable_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -33403,6 +36189,8 @@ export type Widgets_SortableTable_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -33420,6 +36208,7 @@ export type Widgets_SortableTable_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -33513,6 +36302,8 @@ export type Widgets_SortableTable_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -33530,6 +36321,7 @@ export type Widgets_SortableTable_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -33623,6 +36415,8 @@ export type Widgets_SortableTable_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -33640,6 +36434,7 @@ export type Widgets_SortableTable_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -33733,6 +36528,8 @@ export type Widgets_SortableTable_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -33750,6 +36547,7 @@ export type Widgets_SortableTable_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -33965,6 +36763,8 @@ export type Widgets_SourceSelector_EntryAncestorsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -33982,6 +36782,7 @@ export type Widgets_SourceSelector_EntryAncestorsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -34075,6 +36876,8 @@ export type Widgets_SourceSelector_EntryChildrenArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -34092,6 +36895,7 @@ export type Widgets_SourceSelector_EntryChildrenArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -34185,6 +36989,8 @@ export type Widgets_SourceSelector_EntryDatasetArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -34202,6 +37008,7 @@ export type Widgets_SourceSelector_EntryDatasetArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -34295,6 +37102,8 @@ export type Widgets_SourceSelector_EntryDescendantsArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -34312,6 +37121,7 @@ export type Widgets_SourceSelector_EntryDescendantsArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -34405,6 +37215,8 @@ export type Widgets_SourceSelector_EntryLocalizedArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -34422,6 +37234,7 @@ export type Widgets_SourceSelector_EntryLocalizedArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -34515,6 +37328,8 @@ export type Widgets_SourceSelector_EntryNextArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -34532,6 +37347,7 @@ export type Widgets_SourceSelector_EntryNextArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -34625,6 +37441,8 @@ export type Widgets_SourceSelector_EntryParentArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -34642,6 +37460,7 @@ export type Widgets_SourceSelector_EntryParentArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -34735,6 +37554,8 @@ export type Widgets_SourceSelector_EntryPrevArgs = {
   questionText?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ra?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  referencedQuestionEntry?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  referencedQuestionEntryAddtl?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedAssessments?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -34752,6 +37573,7 @@ export type Widgets_SourceSelector_EntryPrevArgs = {
   showRelationalPositionSim?: InputMaybe<Scalars['Boolean']['input']>;
   showSlopeLine?: InputMaybe<Scalars['Boolean']['input']>;
   showTabs?: InputMaybe<Scalars['Boolean']['input']>;
+  showTrendLine?: InputMaybe<Scalars['Boolean']['input']>;
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;

@@ -309,7 +309,9 @@
       "x_axis": "Distance (Mpc)",
       "y_axis": "Velocity (km/s)",
       "slope": "slope = {{slope}}",
-      "hubble_constant": "Hubble Constant: {{value}} km/s/Mpc"
+      "hubble_constant": "Hubble Constant: {{value}} km/s/Mpc",
+      "galaxy_number": "Galaxy #{{number}}",
+      "relational_position_label": "Relative Positions of Galaxies in Space"
     }
   },
   "image": {

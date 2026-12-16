@@ -9,7 +9,7 @@ type Galaxies = NonNullable<
 interface HubblePlotterProps {
   id: string;
   title?: string;
-  galaxies: Array<{ id: string; x: number; y: number; fill?: string }>;
+  galaxies: Array<{ id: string; x: number; y: number; color?: string }>;
   xAxisMax?: number | null;
   yAxisMax?: number | null;
   value?: Galaxies;
@@ -27,11 +27,11 @@ export default function HubblePlotter({
   onChange,
   isDisplayOnly,
 }: HubblePlotterProps) {
-  const plotterGalaxies = galaxies.map(({ id, x, y, fill }) => ({
+  const plotterGalaxies = galaxies.map(({ id, x, y, color }) => ({
     id,
     distance: x,
     velocity: y,
-    color: fill,
+    color,
   }));
 
   return (
