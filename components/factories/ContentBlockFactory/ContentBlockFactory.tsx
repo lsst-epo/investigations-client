@@ -18,6 +18,7 @@ export const blockMap: Record<
   contentBlocks_barGraphTool_BlockType: Blocks.BarGraphTool,
   contentBlocks_scatterplotTool_BlockType: Blocks.ScatterplotTool,
   contentBlocks_hubblePlot_BlockType: Blocks.HubblePlotTool,
+  contentBlocks_hubblePlotter_BlockType: Blocks.HubblePlotterTool,
   contentBlocks_magnitudeScatterPlot_BlockType: Blocks.MagnitudeScatterPlot,
   contentBlocks_filterTool_BlockType: Blocks.FilterTool,
   contentBlocks_cameraFilterTool_BlockType: Blocks.CameraFilterTool,
@@ -54,6 +55,7 @@ const Fragment = graphql(`
     ...QuestionsBlock
     ...BarGraphToolBlock
     ...ScatterplotToolBlock
+    ...HubblePlotterToolBlock
     ...HubblePlotToolBlock
     ...FilterToolBlock
     ...ReferenceBlock

@@ -1,11 +1,13 @@
-import { use } from "react";
+"use client";
+
+import { useState } from "react";
 import { graphql, useFragment, FragmentType } from "@/gql/public-schema";
 import { BaseContentBlockProps } from "@/components/shapes";
-import { serverTranslation } from "@/lib/i18n/server";
 import HubblePlotChart from "@/components/dynamic/HubblePlotChart/HubblePlotChart";
-import HubblePlotter from "@/dynamic/HubblePlotter/HubblePlotter";
 import RelationalPositionSim from "@rubin-epo/epo-widget-lib/RelationalPositionSim";
 import * as Styled from "./styles";
+import NavigationRail from "@rubin-epo/epo-widget-lib/NavigationRail";
+import { useTranslation } from "react-i18next";
 
 const Fragment = graphql(`
   fragment HubblePlotToolBlock on contentBlocks_hubblePlot_BlockType {
@@ -16,10 +18,8 @@ const Fragment = graphql(`
         title
         showRelationalPositionSim
         showSlopeLine
+        showTabs
         enableZoom
-        isEditable
-        xAxisMax
-        yAxisMax
         hubblePlotDatasets {
           ... on hubblePlotDatasets_dataset_BlockType {
             galaxyName
@@ -60,9 +60,10 @@ const getSlope = (points: Array<{ x: number; y: number }>) => {
   return sumXX ? sumXY / sumXX : 0;
 };
 
-export default function HubblePlotTool({ data, locale }: Props) {
-  const { t } = use(serverTranslation(locale, "translation"));
+export default function HubblePlotTool({ data }: Props) {
+  const { t } = useTranslation();
   const { hubblePlotTool } = useFragment(Fragment, data);
+  const [activeId, setActiveId] = useState<string | null>("0");
 
   if (!hubblePlotTool?.[0]) return null;
   const [widget] = hubblePlotTool;
@@ -77,11 +78,9 @@ export default function HubblePlotTool({ data, locale }: Props) {
       id: galaxy.galaxyName ?? `${i}`,
       x: galaxy.distance,
       y: galaxy.velocity,
-      ...(galaxy.pointColor && { fill: palette[galaxy.pointColor] }),
+      ...(galaxy.pointColor && { fill: `var(--color-rubin-${galaxy.pointColor}-300)`, stroke: `var(--color-rubin-${galaxy.pointColor}-300)` }),
     };
   });
-
-  if (!galaxies.length) return null;
 
   const slope = widget.showSlopeLine ? getSlope(galaxies) : undefined;
   const slopeProps = slope !== undefined && {
@@ -101,56 +100,63 @@ export default function HubblePlotTool({ data, locale }: Props) {
     if (![x, y, z].every(Number.isFinite)) return [];
 
     return {
-      id: galaxy.galaxyName ?? `${i}`,
-      label: galaxy.galaxyName ?? undefined,
-      color: galaxy.pointColor ? palette[galaxy.pointColor] : undefined,
+      id: `${i}`,
+      label: galaxy.galaxyName ?? t("widgets.hubble_plot.galaxy_number", { number: i }),
+      fill: galaxy.pointColor ? palette[galaxy.pointColor] : undefined,
+      color: galaxy.pointColor || "default",
       x,
       y,
       z,
     };
   });
 
-  const origin =
-    relationalPositions.find(({ x, y, z }) => x === 0 && y === 0 && z === 0) ??
-    relationalPositions[0];
+  const origin = relationalPositions.find((galaxy) => galaxy.id === activeId);
 
-  const plot = widget.isEditable ? (
-    <Styled.ChartContainer>
-      <HubblePlotter
-        id={widget.id ?? "hubblePlot"}
-        title={widget.title || undefined}
-        galaxies={galaxies}
-        xAxisMax={widget.xAxisMax}
-        yAxisMax={widget.yAxisMax}
-      />
-    </Styled.ChartContainer>
-  ) : (
-    <Styled.ChartContainer>
+  if (!galaxies.length) return null;
+
+  const plot = widget.showTabs ? (
+    <NavigationRail
+      items={relationalPositions.map(({ id, label, color }) => ({
+        id,
+        label,
+        color: `var(--color-rubin-${color}-300)`,
+        icon: "Star",
+        header: label
+      }))}
+      onSelect={setActiveId}
+    >
       <HubblePlotChart
-        title={widget.title || undefined}
         galaxies={galaxies}
         backgroundDataUrl={widget.json[0]?.url ?? undefined}
         xAxisLabel={t("widgets.hubble_plot.x_axis")}
         yAxisLabel={t("widgets.hubble_plot.y_axis")}
-        xAxisMax={widget.xAxisMax}
-        yAxisMax={widget.yAxisMax}
         {...slopeProps}
         isZoomable={!!widget.enableZoom}
       />
-    </Styled.ChartContainer>
+    </NavigationRail>
+  ) : (
+    <HubblePlotChart
+      title={widget.title || undefined}
+      galaxies={galaxies}
+      backgroundDataUrl={widget.json[0]?.url ?? undefined}
+      xAxisLabel={t("widgets.hubble_plot.x_axis")}
+      yAxisLabel={t("widgets.hubble_plot.y_axis")}
+      {...slopeProps}
+      isZoomable={!!widget.enableZoom}
+    />
   );
 
   return widget.showRelationalPositionSim ? (
     <section>
       <Styled.TwoColumnLayout>
-        {plot}
-        <div>
-          <h3>Relative Positions of Galaxies in Space</h3>
+        <div>{plot}</div>
+        <Styled.RelationalPosition>
+          <h3>{t("widgets.hubble_plot.relational_position_label")}</h3>
           <RelationalPositionSim
             data={relationalPositions}
             activeGalaxy={origin}
           />
-        </div>
+        </Styled.RelationalPosition>
       </Styled.TwoColumnLayout>
     </section>
   ) : (

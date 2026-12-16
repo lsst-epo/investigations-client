@@ -24,6 +24,7 @@ export { default as Link } from "./Link";
 export { default as BarGraphTool } from "./BarGraphTool";
 export { default as ScatterplotTool } from "./ScatterplotTool";
 export { default as HubblePlotTool } from "./HubblePlotTool";
+export { default as HubblePlotterTool } from "./HubblePlotterTool";
 export { default as CameraFilterTool } from "./CameraFilterTool";
 export { default as ColorFilterTool } from "./ColorFilterTool";
 export { default as FilterTool } from "./FilterTool";
