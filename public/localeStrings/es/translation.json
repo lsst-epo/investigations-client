@@ -286,7 +286,10 @@
       "title": "Gráfico de Curva de Luz",
       "title_interactive": "Gráfico Interactivo de Curva de Luz"
     },
-    "supernova_three_vector": "Visualizar Distancias y Distribución de Supernovas"
+    "supernova_three_vector": "Visualizar Distancias y Distribución de Supernovas",
+    "solar_system_histogram": {
+      "count_of_total": "{{value}} de {{total}}"
+    }
   },
   "image": {
     "credit": "Créditos: {{credit}}"
