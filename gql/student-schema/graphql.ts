@@ -9209,7 +9209,6 @@ export type Datasets_HistogramDataset_Entry = ElementInterface & EntryInterface 
   enabledForSite?: Maybe<Scalars['Boolean']['output']>;
   /** The expiry date of the entry. */
   expiryDate?: Maybe<Scalars['DateTime']['output']>;
-  histogramPoints: Array<Maybe<HistogramPoints_MatrixField>>;
   /** The ID of the entity */
   id?: Maybe<Scalars['ID']['output']>;
   /** Returns whether this is a draft. */
@@ -9218,6 +9217,7 @@ export type Datasets_HistogramDataset_Entry = ElementInterface & EntryInterface 
   isRevision?: Maybe<Scalars['Boolean']['output']>;
   /** Returns whether this is an unpublished draft. */
   isUnpublishedDraft?: Maybe<Scalars['Boolean']['output']>;
+  json: Array<Maybe<AssetInterface>>;
   /** The language of the site element is associated with. */
   language?: Maybe<Scalars['String']['output']>;
   /** The element’s level within its structure */
@@ -9622,19 +9622,24 @@ export type Datasets_HistogramDataset_EntryDescendantsArgs = {
 };
 
 
-export type Datasets_HistogramDataset_EntryHistogramPointsArgs = {
+export type Datasets_HistogramDataset_EntryJsonArgs = {
   dateCreated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dateModified?: InputMaybe<Scalars['String']['input']>;
   dateUpdated?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  fieldId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  filename?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   fixedOrder?: InputMaybe<Scalars['Boolean']['input']>;
+  folderId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  hasAlt?: InputMaybe<Scalars['Boolean']['input']>;
+  height?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   id?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   inReverse?: InputMaybe<Scalars['Boolean']['input']>;
+  includeSubfolders?: InputMaybe<Scalars['Boolean']['input']>;
+  kind?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   language?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Scalars['String']['input']>;
   preferSites?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
-  primaryOwnerId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   ref?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   relatedTo?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   relatedToAll?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
@@ -9648,13 +9653,17 @@ export type Datasets_HistogramDataset_EntryHistogramPointsArgs = {
   site?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   siteId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   siteSettingsId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  size?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   slug?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   title?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  type?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  typeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   uid?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   unique?: InputMaybe<Scalars['Boolean']['input']>;
+  uploader?: InputMaybe<Scalars['QueryArgument']['input']>;
   uri?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  volume?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  volumeId?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
+  width?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  withTransforms?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
 
@@ -14469,6 +14478,7 @@ export type HistogramDatasets_Dataset_BlockType = ElementInterface & MatrixBlock
   /** Whether the element is archived. */
   archived?: Maybe<Scalars['Boolean']['output']>;
   data: Array<Maybe<EntryInterface>>;
+  datasetTitle?: Maybe<Scalars['String']['output']>;
   /** The date the element was created. */
   dateCreated?: Maybe<Scalars['DateTime']['output']>;
   /** The date the element was last updated. */
@@ -14497,7 +14507,6 @@ export type HistogramDatasets_Dataset_BlockType = ElementInterface & MatrixBlock
   sortOrder?: Maybe<Scalars['Int']['output']>;
   /** The element’s status. */
   status?: Maybe<Scalars['String']['output']>;
-  text?: Maybe<Scalars['String']['output']>;
   /** The element’s title. */
   title?: Maybe<Scalars['String']['output']>;
   /** Whether the element has been soft-deleted. */
@@ -14629,64 +14638,6 @@ export type HistogramDatasets_Dataset_BlockTypeDataArgs = {
   xAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   yAxisMax?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
   yAxisMin?: InputMaybe<Array<InputMaybe<Scalars['QueryArgument']['input']>>>;
-};
-
-export type HistogramPoints_MatrixField = HistogramPoints_Point_BlockType;
-
-export type HistogramPoints_Point_BlockType = ElementInterface & MatrixBlockInterface & {
-  __typename?: 'histogramPoints_point_BlockType';
-  /** Return a number of related elements for a field. */
-  _count?: Maybe<Scalars['Int']['output']>;
-  /** Whether the element is archived. */
-  archived?: Maybe<Scalars['Boolean']['output']>;
-  /** The date the element was created. */
-  dateCreated?: Maybe<Scalars['DateTime']['output']>;
-  /** The date the element was last updated. */
-  dateUpdated?: Maybe<Scalars['DateTime']['output']>;
-  /** Whether the element is enabled. */
-  enabled?: Maybe<Scalars['Boolean']['output']>;
-  /** The ID of the field that owns the matrix block. */
-  fieldId: Scalars['Int']['output'];
-  /** The ID of the entity */
-  id?: Maybe<Scalars['ID']['output']>;
-  label?: Maybe<Scalars['String']['output']>;
-  /** The language of the site element is associated with. */
-  language?: Maybe<Scalars['String']['output']>;
-  /** The ID of the primary owner of the Matrix block. */
-  primaryOwnerId: Scalars['Int']['output'];
-  /** The element’s search score, if the `search` parameter was used when querying for the element. */
-  searchScore?: Maybe<Scalars['Int']['output']>;
-  /** The handle of the site the element is associated with. */
-  siteHandle?: Maybe<Scalars['String']['output']>;
-  /** The ID of the site the element is associated with. */
-  siteId?: Maybe<Scalars['Int']['output']>;
-  /** The unique identifier for an element-site relation. */
-  siteSettingsId?: Maybe<Scalars['ID']['output']>;
-  /** The element’s slug. */
-  slug?: Maybe<Scalars['String']['output']>;
-  /** The sort order of the matrix block within the owner element field. */
-  sortOrder?: Maybe<Scalars['Int']['output']>;
-  /** The element’s status. */
-  status?: Maybe<Scalars['String']['output']>;
-  /** The element’s title. */
-  title?: Maybe<Scalars['String']['output']>;
-  /** Whether the element has been soft-deleted. */
-  trashed?: Maybe<Scalars['Boolean']['output']>;
-  /** The handle of the matrix block’s type. */
-  typeHandle: Scalars['String']['output'];
-  /** The ID of the matrix block’s type. */
-  typeId: Scalars['Int']['output'];
-  /** The UID of the entity */
-  uid?: Maybe<Scalars['String']['output']>;
-  /** The element’s URI. */
-  uri?: Maybe<Scalars['String']['output']>;
-  xValue?: Maybe<Scalars['Number']['output']>;
-  yValue?: Maybe<Scalars['Number']['output']>;
-};
-
-
-export type HistogramPoints_Point_BlockType_CountArgs = {
-  field: Scalars['String']['input'];
 };
 
 export type HomepageContentBlocks_NeoField = HomepageContentBlocks_Image_BlockType | HomepageContentBlocks_InvestigationGrid_BlockType | HomepageContentBlocks_Text_BlockType;

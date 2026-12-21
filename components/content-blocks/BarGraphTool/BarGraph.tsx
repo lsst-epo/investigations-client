@@ -1,4 +1,6 @@
 "use client";
+import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
 import InteractiveHistogram from "@rubin-epo/epo-widget-lib/InteractiveHistogram";
 import { getLinearScale } from "@rubin-epo/epo-widget-lib/lib/utils";
 
@@ -34,18 +36,35 @@ const toChartProps = ({
   yMin = 0,
   yMax,
   ...histogram
-}: Histogram) => {
+}: Histogram,
+local: string,
+t: TFunction) => {
+  const { format } = new Intl.NumberFormat(local, { maximumFractionDigits: 4 });
   const bins = data.map(({ bin }) => bin);
   const xDomain = barLabels
     ? [-0.5, data.length - 0.5]
     : [xMin ?? Math.min(...bins), Math.max(...bins) + step];
   const yDomain = [yMin, yMax ?? Math.max(...data.map(({ value }) => value))];
   const labelsByBin = new Map(data.map(({ bin, label }) => [bin, label]));
-  const getLabel = (bin: number) => barLabels?.[bin] ?? labelsByBin.get(bin);
-  const renderTooltip = ({ bin, value }: { bin: number; value: number }) =>
-    getLabel(bin) || String(value);
-  const renderAriaLabel = ({ bin, value }: { bin: number; value: number }) =>
-    `${getLabel(bin) || `${bin} – ${bin + step}`}: ${value}`;
+  const total = data.reduce((sum, { value }) => sum + value, 0);
+  const getTranslatedCountOfTotal = (value: number) => {
+    return t("widgets.solar_system_histogram.count_of_total", {
+      value: format(value),
+      total: format(total),
+    });
+  }
+
+  // This function is returned twice below because the consuming Histogram component expects separate label generators
+  const renderTooltipAndLabel = ({ bin, value }: { bin: number; value: number }) => {
+    if (barLabels) return `${barLabels[bin]}: ${format(value)}`;
+    const label = labelsByBin.get(bin);
+
+    if (label) {
+      return `${label}: ${getTranslatedCountOfTotal(value)}`;
+    } else {
+      return `${getTranslatedCountOfTotal(value)}, ${histogram.horizontalLabel}: ${format(bin)} – ${format(bin + step)}`;
+    }
+  };
 
   return {
     ...histogram,
@@ -61,8 +80,8 @@ const toChartProps = ({
     xScale: getLinearScale(xDomain, [margin.left, width - margin.right]),
     yScale: getLinearScale(yDomain, [height - margin.bottom, margin.top]),
     activeRange: [Math.min(...bins), Math.max(...bins)],
-    renderTooltip,
-    renderAriaLabel,
+    renderTooltip: renderTooltipAndLabel,
+    renderAriaLabel: renderTooltipAndLabel,
   };
 };
 
@@ -71,5 +90,6 @@ export default function BarGraph({
 }: {
   histograms: Array<Histogram>;
 }) {
-  return <InteractiveHistogram data={histograms.map(toChartProps)} />;
+  const { t, i18n } = useTranslation();
+  return <InteractiveHistogram data={histograms.map((histogram) => toChartProps(histogram, i18n.language, t))} />;
 }
