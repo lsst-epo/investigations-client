@@ -304,6 +304,9 @@
       "title": "Light Curve Plot",
       "title_interactive": "Interactive Light Curve Plot",
       "magnitude": "Apparent magnitude: {{value}}"
+    },
+    "solar_system_histogram": {
+      "count_of_total": "{{value}} of {{total}}"
     }
   },
   "image": {

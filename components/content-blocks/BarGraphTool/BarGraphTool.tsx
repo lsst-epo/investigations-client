@@ -1,17 +1,26 @@
+import { use } from "react";
 import { graphql, useFragment, FragmentType } from "@/gql/public-schema";
 import BarGraph, { type Histogram } from "./BarGraph";
+import tags from "@/lib/tags";
+
+type Point = { label?: string | null; bin?: number; value: number };
+type HistogramData = {
+  type: "histogram" | "bar";
+  step: number;
+  points: Point[];
+};
 
 const Fragment = graphql(`
   fragment BarGraphToolBlock on contentBlocks_barGraphTool_BlockType {
     __typename
     id
-    title
+    title: text
     yAxisLabel
     xAxisLabel
     histogramDatasets {
       ... on histogramDatasets_dataset_BlockType {
         id
-        title
+        datasetTitle
         xAxisLabel
         yAxisLabel
         xAxisMin
@@ -20,13 +29,8 @@ const Fragment = graphql(`
           ... on datasets_histogramDataset_Entry {
             id
             title
-            histogramPoints {
-              ... on histogramPoints_point_BlockType {
-                id
-                label
-                xValue
-                yValue
-              }
+            json {
+              url
             }
           }
         }
@@ -35,7 +39,17 @@ const Fragment = graphql(`
   }
 `);
 
-type Point = { label?: string | null; xValue?: number; yValue: number };
+const getDataset = async (url?: string): Promise<HistogramData | undefined> => {
+  if (!url) return undefined;
+
+  const response = await fetch(url, {
+    next: { tags: [tags.datasets] },
+  });
+
+  if (!response.ok) return undefined;
+
+  return await response.json();
+};
 
 const toNumber = (value: unknown) => {
   const number = typeof value === "number" ? value : parseFloat(String(value));
@@ -50,35 +64,41 @@ const getStep = (bins: Array<number>) => {
   return gaps.length ? Math.min(...gaps) : 1;
 };
 
-/** points with no numeric x value are categorical bars named by their label */
 const toHistogramData = (
-  points: Array<Point>,
-): Pick<Histogram, "data" | "step" | "barLabels"> => {
-  const isCategorical = points.some(({ xValue }) => xValue === undefined);
+  histogramData: HistogramData,
+): Pick<Histogram, "data" | "step" | "barLabels"> | undefined => {
+  const { type, points } = histogramData;
 
-  if (isCategorical) {
+  if (type === "bar") {
     return {
-      data: points.map(({ yValue }, bin) => ({ bin, value: yValue })),
+      data: points.map(({ value }, bin) => ({ bin, value })),
       step: 1,
       barLabels: points.map(({ label }) => label ?? ""),
     };
   }
 
-  const data = points
-    .map(({ label, xValue, yValue }) => ({
-      bin: xValue as number,
-      value: yValue,
-      label: label ?? undefined,
-    }))
-    .sort((a, b) => a.bin - b.bin);
+  if (type === "histogram") {
+    const data = points
+      .map(({ label, bin, value }) => ({
+        bin: bin as number,
+        value,
+        label: label ?? undefined,
+      }))
+      .sort((a, b) => a.bin - b.bin);
 
-  return { data, step: getStep(data.map(({ bin }) => bin)) };
+    return {
+      data,
+      step: histogramData.step || getStep(data.map(({ bin }) => bin)),
+    };
+  }
+
+  return undefined;
 };
 
 export default function BarGraphToolBlock(props: {
   data: FragmentType<typeof Fragment>;
 }) {
-  const { title, yAxisLabel, xAxisLabel, histogramDatasets } = useFragment(
+  const { yAxisLabel, xAxisLabel, histogramDatasets } = useFragment(
     Fragment,
     props.data,
   );
@@ -89,32 +109,24 @@ export default function BarGraphToolBlock(props: {
     if (!dataset?.id || entry?.__typename !== "datasets_histogramDataset_Entry")
       return [];
 
-    const points = entry.histogramPoints.flatMap((point): Array<Point> => {
-      const yValue = toNumber(point?.yValue);
+    const histogramData = use(getDataset(entry.json[0]?.url || undefined));
 
-      if (yValue === undefined) return [];
+    if (!histogramData?.points?.length) return [];
 
-      return [
-        {
-          label: point?.label,
-          xValue: toNumber(point?.xValue),
-          yValue,
-        },
-      ];
-    });
+    const histogram = toHistogramData(histogramData);
 
-    if (!points.length) return [];
+    if (!histogram) return [];
 
     return [
       {
-        ...toHistogramData(points),
+        ...histogram,
         id: dataset.id,
-        label: dataset.title ?? entry.title ?? "",
+        label: dataset.datasetTitle ?? entry.title ?? "",
         horizontalLabel: dataset.xAxisLabel ?? xAxisLabel ?? "",
         verticalLabel: dataset.yAxisLabel ?? yAxisLabel ?? "",
         xMin: toNumber(dataset.xAxisMin),
         yMax: toNumber(dataset.yAxisMax),
-        header: dataset.title ?? entry.title ?? "",
+        header: dataset.datasetTitle ?? entry.title ?? "",
         icon: "BarChart",
       },
     ];
