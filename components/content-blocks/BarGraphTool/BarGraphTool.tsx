@@ -3,7 +3,7 @@ import { graphql, useFragment, FragmentType } from "@/gql/public-schema";
 import BarGraph, { type Histogram } from "./BarGraph";
 import tags from "@/lib/tags";
 
-type Point = { label?: string | null; bin?: number; value: number };
+type Point = { label?: string; bin?: number; value: number };
 type HistogramData = {
   type: "histogram" | "bar";
   step: number;
@@ -70,8 +70,16 @@ const toHistogramData = (
   const { type, points } = histogramData;
 
   if (type === "bar") {
+    const bars = points.flatMap(({ label, value }) => {
+      const parsedValue = toNumber(value);
+
+      return parsedValue !== undefined ? [{label, value: parsedValue}] : [];
+    });
+
+    if (!bars.length) return undefined;
+
     return {
-      data: points.map(({ value }, bin) => ({ bin, value })),
+      data: bars.map(({ value }, index) => ({ bin: index, value })),
       step: 1,
       barLabels: points.map(({ label }) => label ?? ""),
     };
@@ -79,12 +87,18 @@ const toHistogramData = (
 
   if (type === "histogram") {
     const data = points
-      .map(({ label, bin, value }) => ({
-        bin: bin as number,
-        value,
-        label: label ?? undefined,
-      }))
+      .flatMap(({ bin, value }) => {
+        const parsedBin = toNumber(bin);
+        const parsedValue = toNumber(value);
+
+        return parsedBin !== undefined && parsedValue !== undefined ? [{
+          bin: parsedBin,
+          value: parsedValue,
+        }] : []
+      })
       .sort((a, b) => a.bin - b.bin);
+
+    if (!data.length) return undefined;
 
     return {
       data,
