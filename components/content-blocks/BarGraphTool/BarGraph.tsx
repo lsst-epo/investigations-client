@@ -37,9 +37,9 @@ const toChartProps = ({
   yMax,
   ...histogram
 }: Histogram,
-local: string,
+locale: string,
 t: TFunction) => {
-  const { format } = new Intl.NumberFormat(local, { maximumFractionDigits: 4 });
+  const { format } = new Intl.NumberFormat(locale, { maximumFractionDigits: 4 });
   const bins = data.map(({ bin }) => bin);
   const xDomain = barLabels
     ? [-0.5, data.length - 0.5]
