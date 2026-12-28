@@ -274,6 +274,9 @@
     "camera_filter_tool": "Gammes de filtres de la caméra",
     "color_filter_tool": {
       "read_only_caption": "Objet: {{name}}"
+    },
+    "solar_system_histogram": {
+      "count_of_total": "{{value}} sur {{total}}"
     }
   },
   "image": {

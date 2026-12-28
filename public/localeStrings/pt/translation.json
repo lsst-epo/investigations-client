@@ -301,6 +301,9 @@
       "title": "Gráfico da curva de luz",
       "title_interactive": "Gráfico interativo da curva de luz",
       "magnitude": "Magnitude aparente: {{value}}"
+    },
+    "solar_system_histogram": {
+      "count_of_total": "{{value}} de {{total}}"
     }
   },
   "image": {
