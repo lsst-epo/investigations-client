@@ -22,6 +22,12 @@ export interface ReadOnlyPart {
   options?: Array<Option>;
 }
 
+export interface AlertSource {
+  sourceName?: string | null;
+  distance?: string | null;
+  velocity?: string | null;
+}
+
 interface ReadOnlyCellProps {
   questionId: string;
   id: string;
@@ -30,9 +36,8 @@ interface ReadOnlyCellProps {
   answerType?: Text | Textarea | NumberQuestion | Tabular | Multipart | Widget;
   parts?: Array<ReadOnlyPart>;
   widgetType?: string;
-  data?: {
-    distance?: number | null;
-  }
+  sources?: Array<AlertSource>;
+  dataKey?: string | null;
 }
 
 const isObject = (value: unknown): value is object =>
@@ -46,6 +51,33 @@ const formatPartAnswer = (
     .filter(notNull)
     .map((v) => getLabelByValue(options, String(v)))
     .join(", ");
+
+type SourceDataKey = "distance" | "velocity";
+
+const SOURCE_UNITS: Record<SourceDataKey, string> = {
+  distance: "Mpc",
+  velocity: "km/s",
+};
+
+const isSourceDataKey = (key?: string | null): key is SourceDataKey =>
+  key === "distance" || key === "velocity";
+
+const formatSourceAnswer = (
+  selectedSource: Array<string> = [],
+  sources: Array<AlertSource> = [],
+  dataKey?: string | null
+) => {
+  if (!isSourceDataKey(dataKey)) return selectedSource.join(", ");
+
+  return selectedSource
+    .map(
+      (name) =>
+        sources.find((s) => s.sourceName === name && s[dataKey])?.[dataKey]
+    )
+    .filter(Boolean)
+    .map((value) => `${value} ${SOURCE_UNITS[dataKey]}`)
+    .join(", ");
+};
 
 const ReadOnlyMultipart: FunctionComponent<{
   answers: MultipartQuestionData
@@ -74,7 +106,8 @@ const ReadOnlyCell: FunctionComponent<ReadOnlyCellProps> = ({
   answerType,
   parts,
   widgetType,
-  data,
+  sources,
+  dataKey,
 }) => {
   const { answer } = useAnswer<
     WidgetInput | TextInput | NumberInput | SelectInput | MultipartQuestionData
@@ -90,7 +123,13 @@ const ReadOnlyCell: FunctionComponent<ReadOnlyCellProps> = ({
 
     return (
       <Styled.ReadOnly data-readonly="true">
-        <pre>{JSON.stringify({ ...answer, distance: data?.distance }, null, 2)}</pre>
+        <div>
+          {formatSourceAnswer(
+            (answer as WidgetInput).selectedSource,
+            sources,
+            dataKey
+          )}
+        </div>
       </Styled.ReadOnly>
     );
   }

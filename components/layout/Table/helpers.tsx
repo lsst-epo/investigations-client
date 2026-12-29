@@ -14,6 +14,7 @@ import type {
   Widget,
 } from "@/types/questions";
 import ReadOnlyCell, {
+  AlertSource,
   ReadOnlyPart,
 } from "@/components/questions/TabularQuestion/ReadOnly";
 
@@ -26,7 +27,8 @@ export interface Cell {
   options?: Array<Option>;
   parts?: Array<ReadOnlyPart>;
   widgetType?: string;
-  distance?: number | null;
+  dataKey?: string | null;
+  sources?: Array<AlertSource>;
 }
 
 export interface HeaderCell {
@@ -62,20 +64,15 @@ const buildQuestionCell = (
   questionId: string,
   readOnly = false
 ): TableCell => {
-  const { id, answerType, options, parts, widgetType, distance } = cell;
+  const { id, answerType, options, parts, widgetType, dataKey, sources } = cell;
 
   if (!id) return {};
 
   if (readOnly) {
-    // If the widget is a source selector, pass the distance
-    const data = widgetType === "questionWidgetsBlock_sourceSelectorBlock_BlockType" ? {
-      distance
-    } : {};
-
     return {
       id,
       children: <ReadOnlyCell
-          {...{ id, questionId, options, answerType, parts, widgetType, data }}
+          {...{ id, questionId, options, answerType, parts, widgetType, dataKey, sources }}
         />,
     };
   } else {
@@ -90,7 +87,7 @@ const buildQuestionCell = (
   }
 };
 
-const buildPreviousQuestion = ({ question }) => {
+const buildPreviousQuestion = ({ question, dataKey }) => {
   const [{ id, answerType, rows, parts, questionWidgetsBlock }] = question;
 
   if (answerType === "tabular") {
@@ -102,10 +99,14 @@ const buildPreviousQuestion = ({ question }) => {
 
   const [widget] = questionWidgetsBlock ?? [];
   const widgetType = widget?.__typename;
-  const distance = widget?.sourceSelector?.[0]?.dataset?.[0]?.distance;
+  const sources = widget?.sourceSelector?.[0]?.dataset?.[0]?.alertSources;
 
   return [
-    buildQuestionCell({ id, answerType, parts, widgetType, distance }, id, true),
+    buildQuestionCell(
+      { id, answerType, parts, widgetType, dataKey, sources },
+      id,
+      true
+    ),
   ];
 };
 
