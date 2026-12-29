@@ -18,17 +18,25 @@ const Fragment = graphql(`
         title
         showRelationalPositionSim
         showSlopeLine
-        showTabs
         enableZoom
-        hubblePlotDatasets {
-          ... on hubblePlotDatasets_dataset_BlockType {
-            galaxyName
-            velocity
-            distance
-            xAxisValue
-            yAxisValue
-            zAxisValue
-            pointColor
+        xAxisMax
+        yAxisMax
+        hubblePlotDatasetEntries {
+          ... on datasets_hubblePlotDataset_Entry {
+            __typename
+            id
+            title
+            hubblePlotPoints {
+              ... on hubblePlotPoints_dataset_BlockType {
+                galaxyName
+                velocity
+                distance
+                xAxisValue
+                yAxisValue
+                zAxisValue
+                pointColor
+              }
+            }
           }
         }
         json {
@@ -60,6 +68,11 @@ const getSlope = (points: Array<{ x: number; y: number }>) => {
   return sumXX ? sumXY / sumXX : 0;
 };
 
+/** Distances and velocities are relative to the observing galaxy, so its own are 0 */
+const isObserver = (
+  point: { distance: number | null; velocity: number | null } | null
+) => point?.distance === 0 && point.velocity === 0;
+
 export default function HubblePlotTool({ data }: Props) {
   const { t } = useTranslation();
   const { hubblePlotTool } = useFragment(Fragment, data);
@@ -70,7 +83,18 @@ export default function HubblePlotTool({ data }: Props) {
 
   if (widget?.__typename !== "widgets_hubblePlot_Entry") return null;
 
-  const galaxies = widget.hubblePlotDatasets.flatMap((galaxy, i) => {
+  const datasets = widget.hubblePlotDatasetEntries.flatMap((dataset) =>
+    dataset?.__typename === "datasets_hubblePlotDataset_Entry" ? dataset : []
+  );
+
+  const hasDatasetTabs = datasets.length > 1;
+  const activeDataset = datasets.find((_, i) => `${i}` === activeId);
+
+  const points = hasDatasetTabs
+    ? activeDataset?.hubblePlotPoints ?? []
+    : datasets.flatMap(({ hubblePlotPoints }) => hubblePlotPoints);
+
+  const galaxies = points.flatMap((galaxy, i) => {
     if (typeof galaxy?.distance !== "number") return [];
     if (typeof galaxy.velocity !== "number") return [];
 
@@ -88,7 +112,7 @@ export default function HubblePlotTool({ data }: Props) {
     slopeLabel: t("widgets.hubble_plot.slope", { slope: slope.toFixed(1) }),
   };
 
-  const relationalPositions = widget.hubblePlotDatasets.flatMap((galaxy, i) => {
+  const relationalPositions = points.flatMap((galaxy, i) => {
     if (!galaxy) return [];
 
     const [x, y, z] = [
@@ -110,13 +134,28 @@ export default function HubblePlotTool({ data }: Props) {
     };
   });
 
-  const origin = relationalPositions.find((galaxy) => galaxy.id === activeId);
+  const originId = hasDatasetTabs
+    ? `${points.findIndex(isObserver)}`
+    : activeId;
+  const origin = relationalPositions.find((galaxy) => galaxy.id === originId);
 
-  if (!galaxies.length) return null;
+  if (!hasDatasetTabs && !galaxies.length) return null;
 
-  const plot = widget.showTabs ? (
+  const tabs = hasDatasetTabs
+    ? datasets.map(({ title, hubblePlotPoints }, i) => {
+        const observer = hubblePlotPoints.find(isObserver);
+
+        return {
+          id: `${i}`,
+          label: observer?.galaxyName ?? title ?? `${i + 1}`,
+          color: observer?.pointColor || "default",
+        };
+      })
+    : relationalPositions;
+
+  const plot = hasDatasetTabs ? (
     <NavigationRail
-      items={relationalPositions.map(({ id, label, color }) => ({
+      items={tabs.map(({ id, label, color }) => ({
         id,
         label,
         color: `var(--color-rubin-${color}-300)`,
@@ -130,6 +169,8 @@ export default function HubblePlotTool({ data }: Props) {
         backgroundDataUrl={widget.json[0]?.url ?? undefined}
         xAxisLabel={t("widgets.hubble_plot.x_axis")}
         yAxisLabel={t("widgets.hubble_plot.y_axis")}
+        xAxisMax={widget.xAxisMax}
+        yAxisMax={widget.yAxisMax}
         {...slopeProps}
         isZoomable={!!widget.enableZoom}
       />
@@ -141,6 +182,8 @@ export default function HubblePlotTool({ data }: Props) {
       backgroundDataUrl={widget.json[0]?.url ?? undefined}
       xAxisLabel={t("widgets.hubble_plot.x_axis")}
       yAxisLabel={t("widgets.hubble_plot.y_axis")}
+      xAxisMax={widget.xAxisMax}
+      yAxisMax={widget.yAxisMax}
       {...slopeProps}
       isZoomable={!!widget.enableZoom}
     />
