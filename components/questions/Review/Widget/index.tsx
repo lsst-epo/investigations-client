@@ -5,6 +5,7 @@ import SourceSelectorReview from "./SourceSelector";
 import LightCurveReview from "./LightCurveTool";
 import IsochronePlotReview from "./IsochronePlot";
 import OrbitalSimReview from "./OrbitalSim";
+import HubblePlotterReview from "./HubblePlotter";
 import { QuestionLabel } from "@/components/questions/Widget/styles";
 import * as Styled from "../styles";
 import { WidgetInput } from "@/types/answers";
@@ -29,6 +30,7 @@ export const WIDGET_MAP: Record<string, ComponentType<WidgetReviewProps>> = {
   questionWidgetsBlock_lightCurveBlock_BlockType: LightCurveReview,
   questionWidgetsBlock_isochronePlot_BlockType: IsochronePlotReview,
   questionWidgetsBlock_orbitalSimBlock_BlockType: OrbitalSimReview,
+  questionWidgetsBlock_hubblePlotFillIn_BlockType: HubblePlotterReview,
 };
 
 const WidgetReviewWrapper: FunctionComponent<WidgetReviewWrapperProps> = ({

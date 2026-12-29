@@ -37,11 +37,33 @@ const Fragment = graphql(`
             #equation
           }
           ... on tableRow_previousQuestion_BlockType {
+            dataKey
             question {
               __typename
               ... on questions_default_Entry {
                 id
                 answerType
+                questionWidgetsBlock {
+                  __typename
+                  ... on questionWidgetsBlock_sourceSelectorBlock_BlockType {
+                    sourceSelector {
+                      ... on widgets_sourceSelector_Entry {
+                        dataset {
+                          ... on datasets_supernovaGalaxyObservations_Entry {
+                            alertSources {
+                              ... on alertSources_source_BlockType {
+                                __typename
+                                sourceName
+                                distance
+                                velocity
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
                 rows: questionTable {
                   ... on questionTable_BlockType {
                     cells: tableCell {

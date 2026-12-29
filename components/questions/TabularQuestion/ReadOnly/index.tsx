@@ -13,7 +13,7 @@ import * as Styled from "./styles";
 import { Option } from "@/components/shapes/option";
 import { getLabelByValue } from "@/components/questions/utils";
 import { notNull } from "@/lib/utils";
-import type { Text, Textarea, NumberQuestion, Tabular, Multipart, MultipartQuestionType } from "@/types/questions";
+import type { Text, Textarea, NumberQuestion, Tabular, Multipart, MultipartQuestionType, Widget } from "@/types/questions";
 
 export interface ReadOnlyPart {
   id: string;
@@ -22,13 +22,22 @@ export interface ReadOnlyPart {
   options?: Array<Option>;
 }
 
+export interface AlertSource {
+  sourceName?: string | null;
+  distance?: string | null;
+  velocity?: string | null;
+}
+
 interface ReadOnlyCellProps {
   questionId: string;
   id: string;
   options?: Array<Option>;
   // Pass in the answer type so we know for sure what type of data "answer" is.
-  answerType?: Text | Textarea | NumberQuestion | Tabular | Multipart;
+  answerType?: Text | Textarea | NumberQuestion | Tabular | Multipart | Widget;
   parts?: Array<ReadOnlyPart>;
+  widgetType?: string;
+  sources?: Array<AlertSource>;
+  dataKey?: string | null;
 }
 
 const isObject = (value: unknown): value is object =>
@@ -42,6 +51,33 @@ const formatPartAnswer = (
     .filter(notNull)
     .map((v) => getLabelByValue(options, String(v)))
     .join(", ");
+
+type SourceDataKey = "distance" | "velocity";
+
+const SOURCE_UNITS: Record<SourceDataKey, string> = {
+  distance: "Mpc",
+  velocity: "km/s",
+};
+
+const isSourceDataKey = (key?: string | null): key is SourceDataKey =>
+  key === "distance" || key === "velocity";
+
+const formatSourceAnswer = (
+  selectedSource: Array<string> = [],
+  sources: Array<AlertSource> = [],
+  dataKey?: string | null
+) => {
+  if (!isSourceDataKey(dataKey)) return selectedSource.join(", ");
+
+  return selectedSource
+    .map(
+      (name) =>
+        sources.find((s) => s.sourceName === name && s[dataKey])?.[dataKey]
+    )
+    .filter(Boolean)
+    .map((value) => `${value} ${SOURCE_UNITS[dataKey]}`)
+    .join(", ");
+};
 
 const ReadOnlyMultipart: FunctionComponent<{
   answers: MultipartQuestionData
@@ -69,12 +105,34 @@ const ReadOnlyCell: FunctionComponent<ReadOnlyCellProps> = ({
   id,
   answerType,
   parts,
+  widgetType,
+  sources,
+  dataKey,
 }) => {
   const { answer } = useAnswer<
     WidgetInput | TextInput | NumberInput | SelectInput | MultipartQuestionData
   >(questionId);
   const isTabularChild = isObject(answer);
   const cellValue = isTabularChild ? answer[id] : answer;
+
+  if (
+    answerType === "widget" &&
+    widgetType === "questionWidgetsBlock_sourceSelectorBlock_BlockType"
+  ) {
+    if (!isObject(answer)) return null;
+
+    return (
+      <Styled.ReadOnly data-readonly="true">
+        <div>
+          {formatSourceAnswer(
+            (answer as WidgetInput).selectedSource,
+            sources,
+            dataKey
+          )}
+        </div>
+      </Styled.ReadOnly>
+    );
+  }
 
   if (answerType === "multiPart" && parts && isTabularChild) {
     return <ReadOnlyMultipart answers={answer as MultipartQuestionData} parts={parts} />;

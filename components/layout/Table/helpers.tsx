@@ -11,8 +11,10 @@ import type {
   Tabular,
   Text,
   Textarea,
+  Widget,
 } from "@/types/questions";
 import ReadOnlyCell, {
+  AlertSource,
   ReadOnlyPart,
 } from "@/components/questions/TabularQuestion/ReadOnly";
 
@@ -21,9 +23,12 @@ export interface Cell {
   id: string | null;
   equation: string | null;
   text: string | null;
-  answerType?: Text | Textarea | NumberQuestion | Tabular | Multipart;
+  answerType?: Text | Textarea | NumberQuestion | Tabular | Multipart | Widget;
   options?: Array<Option>;
   parts?: Array<ReadOnlyPart>;
+  widgetType?: string;
+  dataKey?: string | null;
+  sources?: Array<AlertSource>;
 }
 
 export interface HeaderCell {
@@ -59,14 +64,16 @@ const buildQuestionCell = (
   questionId: string,
   readOnly = false
 ): TableCell => {
-  const { id, answerType, options, parts } = cell;
+  const { id, answerType, options, parts, widgetType, dataKey, sources } = cell;
 
   if (!id) return {};
 
   if (readOnly) {
     return {
       id,
-      children: <ReadOnlyCell {...{ id, questionId, options, answerType, parts }} />,
+      children: <ReadOnlyCell
+          {...{ id, questionId, options, answerType, parts, widgetType, dataKey, sources }}
+        />,
     };
   } else {
     const Question = answerType && QuestionsMap[answerType];
@@ -80,8 +87,8 @@ const buildQuestionCell = (
   }
 };
 
-const buildPreviousQuestion = ({ question }) => {
-  const [{ id, answerType, rows, parts }] = question;
+const buildPreviousQuestion = ({ question, dataKey }) => {
+  const [{ id, answerType, rows, parts, questionWidgetsBlock }] = question;
 
   if (answerType === "tabular") {
     return buildRows(rows.slice(-1), id, {
@@ -90,7 +97,17 @@ const buildPreviousQuestion = ({ question }) => {
     }).flat();
   }
 
-  return [buildQuestionCell({ id, answerType, parts }, id, true)];
+  const [widget] = questionWidgetsBlock ?? [];
+  const widgetType = widget?.__typename;
+  const sources = widget?.sourceSelector?.[0]?.dataset?.[0]?.alertSources;
+
+  return [
+    buildQuestionCell(
+      { id, answerType, parts, widgetType, dataKey, sources },
+      id,
+      true
+    ),
+  ];
 };
 
 export const buildRows = (
